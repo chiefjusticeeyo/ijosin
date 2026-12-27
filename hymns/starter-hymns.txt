@@ -1,0 +1,546 @@
+# Hymnthem starter hymns. All texts were published before 1929 and are in the public domain.
+# Format: "## Title | Author | Year", stanzas separated by blank lines, a stanza starting with "Chorus:" is the refrain.
+
+## Amazing Grace | John Newton | 1779
+Amazing grace! how sweet the sound
+That saved a wretch like me!
+I once was lost, but now am found,
+Was blind, but now I see.
+
+'Twas grace that taught my heart to fear,
+And grace my fears relieved;
+How precious did that grace appear
+The hour I first believed!
+
+Through many dangers, toils, and snares,
+I have already come;
+'Tis grace hath brought me safe thus far,
+And grace will lead me home.
+
+The Lord has promised good to me,
+His word my hope secures;
+He will my shield and portion be
+As long as life endures.
+
+When we've been there ten thousand years,
+Bright shining as the sun,
+We've no less days to sing God's praise
+Than when we'd first begun.
+
+## Blessed Assurance | Fanny J. Crosby | 1873
+Blessed assurance, Jesus is mine!
+O what a foretaste of glory divine!
+Heir of salvation, purchase of God,
+Born of His Spirit, washed in His blood.
+
+Chorus:
+This is my story, this is my song,
+Praising my Savior all the day long;
+This is my story, this is my song,
+Praising my Savior all the day long.
+
+Perfect submission, perfect delight,
+Visions of rapture now burst on my sight;
+Angels descending bring from above
+Echoes of mercy, whispers of love.
+
+Perfect submission, all is at rest;
+I in my Savior am happy and blest,
+Watching and waiting, looking above,
+Filled with His goodness, lost in His love.
+
+## It Is Well with My Soul | Horatio G. Spafford | 1873
+When peace, like a river, attendeth my way,
+When sorrows like sea billows roll;
+Whatever my lot, Thou hast taught me to say,
+It is well, it is well with my soul.
+
+Chorus:
+It is well with my soul,
+It is well, it is well with my soul.
+
+Though Satan should buffet, though trials should come,
+Let this blest assurance control,
+That Christ hath regarded my helpless estate,
+And hath shed His own blood for my soul.
+
+My sin, oh, the bliss of this glorious thought!
+My sin, not in part but the whole,
+Is nailed to the cross, and I bear it no more,
+Praise the Lord, praise the Lord, O my soul!
+
+And, Lord, haste the day when my faith shall be sight,
+The clouds be rolled back as a scroll;
+The trump shall resound, and the Lord shall descend,
+Even so, it is well with my soul.
+
+## What a Friend We Have in Jesus | Joseph M. Scriven | 1855
+What a friend we have in Jesus,
+All our sins and griefs to bear!
+What a privilege to carry
+Everything to God in prayer!
+O what peace we often forfeit,
+O what needless pain we bear,
+All because we do not carry
+Everything to God in prayer!
+
+Have we trials and temptations?
+Is there trouble anywhere?
+We should never be discouraged;
+Take it to the Lord in prayer.
+Can we find a friend so faithful
+Who will all our sorrows share?
+Jesus knows our every weakness;
+Take it to the Lord in prayer.
+
+Are we weak and heavy laden,
+Cumbered with a load of care?
+Precious Savior, still our refuge;
+Take it to the Lord in prayer.
+Do thy friends despise, forsake thee?
+Take it to the Lord in prayer!
+In His arms He'll take and shield thee;
+Thou wilt find a solace there.
+
+## Rock of Ages | Augustus M. Toplady | 1776
+Rock of Ages, cleft for me,
+Let me hide myself in Thee;
+Let the water and the blood,
+From Thy wounded side which flowed,
+Be of sin the double cure,
+Save from wrath and make me pure.
+
+Not the labors of my hands
+Can fulfill Thy law's demands;
+Could my zeal no respite know,
+Could my tears forever flow,
+All for sin could not atone;
+Thou must save, and Thou alone.
+
+Nothing in my hand I bring,
+Simply to the cross I cling;
+Naked, come to Thee for dress;
+Helpless, look to Thee for grace;
+Foul, I to the fountain fly;
+Wash me, Savior, or I die.
+
+While I draw this fleeting breath,
+When mine eyes shall close in death,
+When I soar to worlds unknown,
+See Thee on Thy judgment throne,
+Rock of Ages, cleft for me,
+Let me hide myself in Thee.
+
+## Holy, Holy, Holy | Reginald Heber | 1826
+Holy, holy, holy! Lord God Almighty!
+Early in the morning our song shall rise to Thee;
+Holy, holy, holy! merciful and mighty!
+God in three Persons, blessed Trinity!
+
+Holy, holy, holy! all the saints adore Thee,
+Casting down their golden crowns around the glassy sea;
+Cherubim and seraphim falling down before Thee,
+Who wert, and art, and evermore shalt be.
+
+Holy, holy, holy! though the darkness hide Thee,
+Though the eye of sinful man Thy glory may not see,
+Only Thou art holy; there is none beside Thee,
+Perfect in power, in love, and purity.
+
+Holy, holy, holy! Lord God Almighty!
+All Thy works shall praise Thy name, in earth, and sky, and sea;
+Holy, holy, holy! merciful and mighty!
+God in three Persons, blessed Trinity!
+
+## When I Survey the Wondrous Cross | Isaac Watts | 1707
+When I survey the wondrous cross
+On which the Prince of glory died,
+My richest gain I count but loss,
+And pour contempt on all my pride.
+
+Forbid it, Lord, that I should boast,
+Save in the death of Christ my God!
+All the vain things that charm me most,
+I sacrifice them to His blood.
+
+See from His head, His hands, His feet,
+Sorrow and love flow mingled down!
+Did e'er such love and sorrow meet,
+Or thorns compose so rich a crown?
+
+Were the whole realm of nature mine,
+That were a present far too small;
+Love so amazing, so divine,
+Demands my soul, my life, my all.
+
+## Nearer, My God, to Thee | Sarah F. Adams | 1841
+Nearer, my God, to Thee, nearer to Thee!
+E'en though it be a cross that raiseth me,
+Still all my song shall be, nearer, my God, to Thee;
+Nearer, my God, to Thee, nearer to Thee!
+
+Though like the wanderer, the sun gone down,
+Darkness be over me, my rest a stone;
+Yet in my dreams I'd be nearer, my God, to Thee;
+Nearer, my God, to Thee, nearer to Thee!
+
+There let the way appear, steps unto heaven;
+All that Thou sendest me, in mercy given;
+Angels to beckon me nearer, my God, to Thee;
+Nearer, my God, to Thee, nearer to Thee!
+
+## To God Be the Glory | Fanny J. Crosby | 1875
+To God be the glory, great things He hath done;
+So loved He the world that He gave us His Son,
+Who yielded His life an atonement for sin,
+And opened the life gate that all may go in.
+
+Chorus:
+Praise the Lord, praise the Lord,
+Let the earth hear His voice!
+Praise the Lord, praise the Lord,
+Let the people rejoice!
+O come to the Father, through Jesus the Son,
+And give Him the glory, great things He hath done.
+
+O perfect redemption, the purchase of blood,
+To every believer the promise of God;
+The vilest offender who truly believes,
+That moment from Jesus a pardon receives.
+
+Great things He hath taught us, great things He hath done,
+And great our rejoicing through Jesus the Son;
+But purer, and higher, and greater will be
+Our wonder, our transport, when Jesus we see.
+
+## Count Your Blessings | Johnson Oatman Jr. | 1897
+When upon life's billows you are tempest tossed,
+When you are discouraged, thinking all is lost,
+Count your many blessings, name them one by one,
+And it will surprise you what the Lord hath done.
+
+Chorus:
+Count your blessings, name them one by one;
+Count your blessings, see what God hath done;
+Count your blessings, name them one by one;
+Count your many blessings, see what God hath done.
+
+Are you ever burdened with a load of care?
+Does the cross seem heavy you are called to bear?
+Count your many blessings, every doubt will fly,
+And you will be singing as the days go by.
+
+When you look at others with their lands and gold,
+Think that Christ has promised you His wealth untold;
+Count your many blessings, money cannot buy
+Your reward in heaven, nor your home on high.
+
+So, amid the conflict, whether great or small,
+Do not be discouraged, God is over all;
+Count your many blessings, angels will attend,
+Help and comfort give you to your journey's end.
+
+## Trust and Obey | John H. Sammis | 1887
+When we walk with the Lord in the light of His word,
+What a glory He sheds on our way!
+While we do His good will, He abides with us still,
+And with all who will trust and obey.
+
+Chorus:
+Trust and obey, for there's no other way
+To be happy in Jesus, but to trust and obey.
+
+Not a shadow can rise, not a cloud in the skies,
+But His smile quickly drives it away;
+Not a doubt or a fear, not a sigh or a tear,
+Can abide while we trust and obey.
+
+Not a burden we bear, not a sorrow we share,
+But our toil He doth richly repay;
+Not a grief or a loss, not a frown or a cross,
+But is blest if we trust and obey.
+
+But we never can prove the delights of His love
+Until all on the altar we lay;
+For the favor He shows, for the joy He bestows,
+Are for them who will trust and obey.
+
+Then in fellowship sweet we will sit at His feet,
+Or we'll walk by His side in the way;
+What He says we will do, where He sends we will go;
+Never fear, only trust and obey.
+
+## Sweet Hour of Prayer | William W. Walford | 1845
+Sweet hour of prayer! sweet hour of prayer!
+That calls me from a world of care,
+And bids me at my Father's throne
+Make all my wants and wishes known.
+In seasons of distress and grief,
+My soul has often found relief,
+And oft escaped the tempter's snare
+By thy return, sweet hour of prayer!
+
+Sweet hour of prayer! sweet hour of prayer!
+The joys I feel, the bliss I share
+Of those whose anxious spirits burn
+With strong desires for thy return!
+With such I hasten to the place
+Where God my Savior shows His face,
+And gladly take my station there,
+And wait for thee, sweet hour of prayer!
+
+Sweet hour of prayer! sweet hour of prayer!
+Thy wings shall my petition bear
+To Him whose truth and faithfulness
+Engage the waiting soul to bless.
+And since He bids me seek His face,
+Believe His word and trust His grace,
+I'll cast on Him my every care,
+And wait for thee, sweet hour of prayer!
+
+## Come, Thou Fount of Every Blessing | Robert Robinson | 1758
+Come, Thou Fount of every blessing,
+Tune my heart to sing Thy grace;
+Streams of mercy, never ceasing,
+Call for songs of loudest praise.
+Teach me some melodious sonnet,
+Sung by flaming tongues above;
+Praise the mount, I'm fixed upon it,
+Mount of Thy redeeming love.
+
+Here I raise my Ebenezer;
+Hither by Thy help I'm come;
+And I hope, by Thy good pleasure,
+Safely to arrive at home.
+Jesus sought me when a stranger,
+Wandering from the fold of God;
+He, to rescue me from danger,
+Interposed His precious blood.
+
+O to grace how great a debtor
+Daily I'm constrained to be!
+Let Thy goodness, like a fetter,
+Bind my wandering heart to Thee.
+Prone to wander, Lord, I feel it,
+Prone to leave the God I love;
+Here's my heart, O take and seal it,
+Seal it for Thy courts above.
+
+## Doxology | Thomas Ken | 1674
+Praise God, from whom all blessings flow;
+Praise Him, all creatures here below;
+Praise Him above, ye heavenly host;
+Praise Father, Son, and Holy Ghost.
+
+## Abide with Me | Henry F. Lyte | 1847
+Abide with me; fast falls the eventide;
+The darkness deepens; Lord, with me abide.
+When other helpers fail and comforts flee,
+Help of the helpless, O abide with me.
+
+Swift to its close ebbs out life's little day;
+Earth's joys grow dim; its glories pass away;
+Change and decay in all around I see;
+O Thou who changest not, abide with me.
+
+I need Thy presence every passing hour.
+What but Thy grace can foil the tempter's power?
+Who, like Thyself, my guide and stay can be?
+Through cloud and sunshine, Lord, abide with me.
+
+Hold Thou Thy cross before my closing eyes;
+Shine through the gloom and point me to the skies.
+Heaven's morning breaks, and earth's vain shadows flee;
+In life, in death, O Lord, abide with me.
+
+## Jesus Loves Me | Anna B. Warner | 1860
+Jesus loves me! this I know,
+For the Bible tells me so;
+Little ones to Him belong;
+They are weak, but He is strong.
+
+Chorus:
+Yes, Jesus loves me!
+Yes, Jesus loves me!
+Yes, Jesus loves me!
+The Bible tells me so.
+
+Jesus loves me! He who died
+Heaven's gate to open wide;
+He will wash away my sin,
+Let His little child come in.
+
+Jesus loves me! He will stay
+Close beside me all the way;
+If I love Him, when I die
+He will take me home on high.
+
+## Leaning on the Everlasting Arms | Elisha A. Hoffman | 1887
+What a fellowship, what a joy divine,
+Leaning on the everlasting arms;
+What a blessedness, what a peace is mine,
+Leaning on the everlasting arms.
+
+Chorus:
+Leaning, leaning,
+Safe and secure from all alarms;
+Leaning, leaning,
+Leaning on the everlasting arms.
+
+O how sweet to walk in this pilgrim way,
+Leaning on the everlasting arms;
+O how bright the path grows from day to day,
+Leaning on the everlasting arms.
+
+What have I to dread, what have I to fear,
+Leaning on the everlasting arms?
+I have blessed peace with my Lord so near,
+Leaning on the everlasting arms.
+
+## Softly and Tenderly | Will L. Thompson | 1880
+Softly and tenderly Jesus is calling,
+Calling for you and for me;
+See, on the portals He's waiting and watching,
+Watching for you and for me.
+
+Chorus:
+Come home, come home,
+Ye who are weary, come home;
+Earnestly, tenderly, Jesus is calling,
+Calling, O sinner, come home!
+
+Why should we tarry when Jesus is pleading,
+Pleading for you and for me?
+Why should we linger and heed not His mercies,
+Mercies for you and for me?
+
+Time is now fleeting, the moments are passing,
+Passing from you and from me;
+Shadows are gathering, deathbeds are coming,
+Coming for you and for me.
+
+O for the wonderful love He has promised,
+Promised for you and for me!
+Though we have sinned, He has mercy and pardon,
+Pardon for you and for me.
+
+## Just As I Am | Charlotte Elliott | 1835
+Just as I am, without one plea,
+But that Thy blood was shed for me,
+And that Thou bidd'st me come to Thee,
+O Lamb of God, I come, I come.
+
+Just as I am, and waiting not
+To rid my soul of one dark blot,
+To Thee whose blood can cleanse each spot,
+O Lamb of God, I come, I come.
+
+Just as I am, though tossed about
+With many a conflict, many a doubt,
+Fightings within, and fears without,
+O Lamb of God, I come, I come.
+
+Just as I am, Thou wilt receive,
+Wilt welcome, pardon, cleanse, relieve;
+Because Thy promise I believe,
+O Lamb of God, I come, I come.
+
+## I Need Thee Every Hour | Annie S. Hawks | 1872
+I need Thee every hour, most gracious Lord;
+No tender voice like Thine can peace afford.
+
+Chorus:
+I need Thee, O I need Thee;
+Every hour I need Thee;
+O bless me now, my Savior,
+I come to Thee.
+
+I need Thee every hour, stay Thou nearby;
+Temptations lose their power when Thou art nigh.
+
+I need Thee every hour, in joy or pain;
+Come quickly and abide, or life is vain.
+
+I need Thee every hour; teach me Thy will;
+And Thy rich promises in me fulfill.
+
+## All Hail the Power of Jesus' Name | Edward Perronet | 1779
+All hail the power of Jesus' name!
+Let angels prostrate fall;
+Bring forth the royal diadem,
+And crown Him Lord of all.
+
+Ye chosen seed of Israel's race,
+Ye ransomed from the fall,
+Hail Him who saves you by His grace,
+And crown Him Lord of all.
+
+Let every kindred, every tribe,
+On this terrestrial ball,
+To Him all majesty ascribe,
+And crown Him Lord of all.
+
+O that with yonder sacred throng
+We at His feet may fall!
+We'll join the everlasting song,
+And crown Him Lord of all.
+
+## Love Divine, All Loves Excelling | Charles Wesley | 1747
+Love divine, all loves excelling,
+Joy of heaven, to earth come down;
+Fix in us Thy humble dwelling;
+All Thy faithful mercies crown!
+Jesus, Thou art all compassion,
+Pure, unbounded love Thou art;
+Visit us with Thy salvation;
+Enter every trembling heart.
+
+Finish, then, Thy new creation;
+Pure and spotless let us be.
+Let us see Thy great salvation
+Perfectly restored in Thee;
+Changed from glory into glory,
+Till in heaven we take our place,
+Till we cast our crowns before Thee,
+Lost in wonder, love, and praise.
+
+## Savior, Like a Shepherd Lead Us | attributed to Dorothy A. Thrupp | 1836
+Savior, like a shepherd lead us,
+Much we need Thy tender care;
+In Thy pleasant pastures feed us,
+For our use Thy folds prepare.
+Blessed Jesus, blessed Jesus!
+Thou hast bought us, Thine we are;
+Blessed Jesus, blessed Jesus!
+Thou hast bought us, Thine we are.
+
+We are Thine, Thou dost befriend us,
+Be the guardian of our way;
+Keep Thy flock, from sin defend us,
+Seek us when we go astray.
+Blessed Jesus, blessed Jesus!
+Hear, O hear us when we pray;
+Blessed Jesus, blessed Jesus!
+Hear, O hear us when we pray.
+
+## There Is Power in the Blood | Lewis E. Jones | 1899
+Would you be free from the burden of sin?
+There's power in the blood, power in the blood;
+Would you o'er evil a victory win?
+There's wonderful power in the blood.
+
+Chorus:
+There is power, power, wonder working power
+In the blood of the Lamb;
+There is power, power, wonder working power
+In the precious blood of the Lamb.
+
+Would you be free from your passion and pride?
+There's power in the blood, power in the blood;
+Come for a cleansing to Calvary's tide;
+There's wonderful power in the blood.
+
+Would you be whiter, much whiter than snow?
+There's power in the blood, power in the blood;
+Sin stains are lost in its life giving flow;
+There's wonderful power in the blood.

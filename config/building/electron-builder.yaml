@@ -22,6 +22,10 @@ files:
     - "!**/node_modules/@sentry/*/build/esm/**"
 
 extraResources:
+    - from: starter-hymns/
+      to: starter-hymns
+      filter:
+          - "*.show"
     - from: bibles/
       to: bibles
       filter:

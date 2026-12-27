@@ -33,7 +33,7 @@ export const defaultSettings: { [key in SaveListSettings]: any } = {
     activeProject: null,
     alertUpdates: true,
     autoOutput: false,
-    autosave: "15min",
+    autosave: "2min",
     timeFormat: "24",
     ports: { remote: 5510, stage: 5511 },
     disabledServers: {},

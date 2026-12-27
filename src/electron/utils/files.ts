@@ -1270,6 +1270,7 @@ export function loadShows(returnShows = false, reCacheNames: string[] = []) {
 
 export async function loadShowsAsync(returnShows = false, reCacheNames: string[] = []) {
     const showsPath = getDataFolderPath("shows")
+    seedStarterHymns(showsPath)
 
     // list all shows in folder
     const allFiles = await readFolderAsync(showsPath)
@@ -1502,4 +1503,24 @@ export function specialCaseFixer() {
         const matchFound = Object.keys(FIXES).find((key) => fileName.includes(key))
         if (matchFound) FIXES[matchFound as keyof typeof FIXES]()
     })
+}
+
+
+// Hymnthem: copy the starter hymns shipped with the app into the shows folder, once
+function seedStarterHymns(showsPath: string) {
+    try {
+        const marker = path.join(showsPath, ".hymnthem-starter-hymns")
+        if (fs.existsSync(marker)) return
+        const source = path.join(process.resourcesPath || "", "starter-hymns")
+        if (!fs.existsSync(source)) return
+        if (!fs.existsSync(showsPath)) fs.mkdirSync(showsPath, { recursive: true })
+        for (const file of fs.readdirSync(source)) {
+            if (!file.endsWith(".show")) continue
+            const target = path.join(showsPath, file)
+            if (!fs.existsSync(target)) fs.copyFileSync(path.join(source, file), target)
+        }
+        fs.writeFileSync(marker, "Starter hymns added. Delete this file to add them again.")
+    } catch (err) {
+        console.error("Could not add starter hymns:", err)
+    }
 }

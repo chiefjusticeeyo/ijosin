@@ -127,4 +127,39 @@ shutil.copy(os.path.join(brand, "icon.ico"), os.path.join(pub, "icon.ico"))
 dst = os.path.join(root, "bibles"); os.makedirs(dst, exist_ok=True)
 for f in os.listdir(bibles):
     if f.endswith((".fsb", ".txt")): shutil.copy(os.path.join(bibles, f), dst)
+
+# 11. starter hymns: copied into the shows folder on first run (marker file stops repeats)
+edit("src/electron/utils/files.ts",
+     "export async function loadShowsAsync(returnShows = false, reCacheNames: string[] = []) {\n    const showsPath = getDataFolderPath(\"shows\")\n",
+     "export async function loadShowsAsync(returnShows = false, reCacheNames: string[] = []) {\n    const showsPath = getDataFolderPath(\"shows\")\n    seedStarterHymns(showsPath)\n")
+p = os.path.join(root, "src/electron/utils/files.ts"); s = open(p, encoding="utf-8").read()
+s += """
+
+// Hymnthem: copy the starter hymns shipped with the app into the shows folder, once
+function seedStarterHymns(showsPath: string) {
+    try {
+        const marker = path.join(showsPath, ".hymnthem-starter-hymns")
+        if (fs.existsSync(marker)) return
+        const source = path.join(process.resourcesPath || "", "starter-hymns")
+        if (!fs.existsSync(source)) return
+        if (!fs.existsSync(showsPath)) fs.mkdirSync(showsPath, { recursive: true })
+        for (const file of fs.readdirSync(source)) {
+            if (!file.endsWith(".show")) continue
+            const target = path.join(showsPath, file)
+            if (!fs.existsSync(target)) fs.copyFileSync(path.join(source, file), target)
+        }
+        fs.writeFileSync(marker, "Starter hymns added. Delete this file to add them again.")
+    } catch (err) {
+        console.error("Could not add starter hymns:", err)
+    }
+}
+"""
+open(p, "w", encoding="utf-8").write(s)
+y = os.path.join(root, "config/building/electron-builder.yaml"); s = open(y, encoding="utf-8").read()
+s = s.replace("extraResources:\n", "extraResources:\n    - from: starter-hymns/\n      to: starter-hymns\n      filter:\n          - \"*.show\"\n", 1)
+open(y, "w", encoding="utf-8").write(s)
+
+# 12. save every 2 minutes by default (power cuts)
+edit("src/electron/data/defaults.ts", 'autosave: "15min",', 'autosave: "2min",')
+
 print("Rebrand applied")
