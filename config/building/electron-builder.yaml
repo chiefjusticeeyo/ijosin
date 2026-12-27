@@ -40,7 +40,6 @@ extraResources:
 
 win:
     target: NSIS
-    publisherName: Justice Ellis Eyo
     icon: build/public/icon.png
     asarUnpack:
         - "**/node_modules/macadam/**/*.node"

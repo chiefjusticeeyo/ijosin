@@ -36,7 +36,6 @@ edit(y, "artifactName: FreeShow-${version}-${arch}.${ext}", "artifactName: Hymnt
 p = os.path.join(root, y); s = open(p, encoding="utf-8").read()
 s = re.sub(r"    azureSignOptions:\n(        .*\n)+", "", s)
 s = s.replace("extraResources:\n", "extraResources:\n    - from: bibles/\n      to: bibles\n      filter:\n          - \"*.fsb\"\n          - \"*.txt\"\n", 1)
-s = s.replace("win:\n    target: NSIS\n", "win:\n    target: NSIS\n    publisherName: Justice Ellis Eyo\n", 1)
 s += "\nnsis:\n    oneClick: false\n    allowToChangeInstallationDirectory: true\n    createDesktopShortcut: always\n    shortcutName: Hymnthem\n"
 open(p, "w", encoding="utf-8").write(s)
 
