@@ -10,7 +10,7 @@
     const ONE_DAY = 1000 * 60 * 60 * 24
 
     const messages = {
-        donate: "FreeShow is free because of the generous gifts of our users. Would you consider donating to FreeShow? With your help we can continue to meet the tech needs of the Church."
+        donate: "Ijosin is free for every church. Gifts keep it free and pay for new features. Would you consider giving?"
         // welcome: "Welcome to FreeShow! We're glad to have you here. Explore the features and let us know if you need any help getting started.",
         // update: "FreeShow has been updated to the latest version! Check out the new features and improvements we've made for a better experience."
     }
@@ -25,7 +25,7 @@
     // don't show again until after 7 days if closed, or 14 days if interacted
     let recentlyInteracted = lastInteracted ? now - lastInteracted < ONE_DAY * 14 : now - lastClosed < ONE_DAY * 7
     // show if: not recently interacted & 30% chance & month is december & year is 2026 (for now)
-    let isClosed = recentlyInteracted || Math.random() > 0.3 || new Date().getMonth() !== 11 || new Date().getFullYear() !== 2026
+    let isClosed = recentlyInteracted || Math.random() > 0.3
 
     function close() {
         isClosed = true
@@ -46,7 +46,7 @@
     }
 
     function donate() {
-        sendMain(Main.URL, "https://churchapps.org/partner#give")
+        sendMain(Main.URL, "https://selar.com/showlove/justiceelliseyo")
         interact()
     }
 
@@ -64,8 +64,8 @@
 
             {#if activeMessage === "donate"}
                 <MaterialButton style="margin-left: 10px;padding: 2px 10px;background: linear-gradient(160deg, #C5A059 0%, #B9954D 10%, #A98742 30%, #97773A 50%, #8C6D33 100%) !important;" on:click={donate}>
-                    <span style="font-weight: bold;color: white;">Donate</span>
-                    <Icon id="launch" white />
+                    <span style="font-weight: bold;color: #131313;">Give</span>
+                    <Icon id="launch" />
                 </MaterialButton>
             {/if}
         </div>
