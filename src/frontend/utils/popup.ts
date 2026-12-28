@@ -53,6 +53,7 @@ import ImportCalendar from "../components/main/popups/ImportCalendar.svelte"
 import ImportScripture from "../components/main/popups/ImportScripture.svelte"
 import Initialize from "../components/main/popups/Initialize.svelte"
 import IjosinWelcome from "../components/main/popups/IjosinWelcome.svelte"
+import IjosinUpdate from "../components/main/popups/IjosinUpdate.svelte"
 import InteractionInput from "../components/main/popups/InteractionInput.svelte"
 import Translate from "../components/main/popups/localization/Translate.svelte"
 import ManageColors from "../components/main/popups/ManageColors.svelte"
@@ -100,6 +101,7 @@ import { activePopup, popupData } from "../stores"
 export const popups: { [key in Popups]: ComponentType } = {
     initialize: Initialize,
     ijosin_welcome: IjosinWelcome,
+    ijosin_update: IjosinUpdate,
     confirm: Confirm,
     custom_text: CustomText,
     import: Import,

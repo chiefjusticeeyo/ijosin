@@ -52,7 +52,9 @@
     $: document.documentElement.setAttribute("lang", $language)
 
     $: contrastColor = getContrast($themes[$theme]?.colors?.secondary || "")
-    $: secondaryContrast = `--secondary-text: ${contrastColor === "#000000" ? "#131313" : "#f0f0ff"};`
+    // Ijosin: dark text on light accents such as gold (FreeShow switches only above 186)
+    $: secondaryLight = (() => { const h = ($themes[$theme]?.colors?.secondary || "").replace("#", ""); if (h.length !== 6) return false; const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return r * 0.299 + g * 0.587 + b * 0.114 > 150 })()
+    $: secondaryContrast = `--secondary-text: ${contrastColor === "#000000" || secondaryLight ? "#131313" : "#f0f0ff"};`
     $: globalStyle = `${isWindows ? "height: calc(100% - 25px);" : ""}${secondaryContrast}${blending}`
 
     let ready = false

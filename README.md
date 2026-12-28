@@ -8,7 +8,7 @@ Created by Justice Ellis Eyo.
 
 Ijosin is based on [FreeShow](https://github.com/ChurchApps/FreeShow) by ChurchApps (version 1.6.8), free software under the GNU GPL v3. Ijosin is released under the same licence (see LICENSE). Changes:
 
-- Ijosin name, logo and charcoal colour scheme
+- Ijosin name, logo and charcoal and gold colour scheme, in the app and its phone remote and stage pages
 - Nine Bibles that work offline, shipped with the app: KJV, ASV, WEB, Berean Standard Bible, Revised Version 1885, Darby (public domain), and the Biblica® Open Yoruba, Igbo and Hausa Contemporary Bibles (CC BY-SA 4.0, from eBible.org). See `bibles/BIBLE-LICENCES.txt`.
 - Yoruba, Igbo and Hausa Bibles show book names in their own language
 - 24 public-domain starter hymns (numbered H1 to H24) and 10 ready-made service slides (welcome, visitors, announcements, birthdays, the Lord's Supper, giving, prayer, sermon, invitation, closing)
@@ -18,6 +18,8 @@ Ijosin is based on [FreeShow](https://github.com/ChurchApps/FreeShow) by ChurchA
 - Hymn pack sharing: right-click a song category to save it as one file another church can open from Import
 - Slow PC mode for older computers (Settings, or the welcome guide)
 - Auto-save every 2 minutes
+- An update notice: when online, Ijosin reads one small file on justiceelliseyo.com (ijosin-latest.php) and offers the download page if a newer build exists. It sends nothing about the church. Raise IJOSIN_BUILD in tools/files/features.ts and the build number in that file for each release.
+- Ctrl+A then Backspace closes the open song without removing its slides
 - No error reporting to outside servers, no usage analytics, no online update checks, no online verse of the day or video list
 - Its own data folder, so it never mixes with an installed FreeShow
 

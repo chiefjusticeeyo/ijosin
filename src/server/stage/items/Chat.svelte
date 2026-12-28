@@ -175,7 +175,7 @@
     }
 
     .name-input:focus {
-        border-color: var(--secondary, #f0008c);
+        border-color: var(--secondary, #C5A059);
     }
 
     .messages {
@@ -225,7 +225,7 @@
 
     .msg.outgoing {
         background-color: var(--secondary-opacity, rgb(240 0 140 / 0.25));
-        border: 1px solid var(--secondary, #f0008c);
+        border: 1px solid var(--secondary, #C5A059);
         border-bottom-right-radius: 4px;
     }
 
@@ -268,8 +268,8 @@
 
     .opt-btn.selected {
         opacity: 1;
-        border-color: var(--secondary, #f0008c);
-        box-shadow: 0 0 0 1px var(--secondary, #f0008c);
+        border-color: var(--secondary, #C5A059);
+        box-shadow: 0 0 0 1px var(--secondary, #C5A059);
     }
 
     .responded {
@@ -300,11 +300,11 @@
     }
 
     .input-row input:focus {
-        border-color: var(--secondary, #f0008c);
+        border-color: var(--secondary, #C5A059);
     }
 
     .send-btn {
-        background-color: var(--secondary, #f0008c);
+        background-color: var(--secondary, #C5A059);
         color: #fff;
         border: none;
         border-radius: 6px;

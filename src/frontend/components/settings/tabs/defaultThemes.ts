@@ -16,8 +16,8 @@ export const defaultThemes: { [key: string]: Themes } = {
             text: "#fdfdfc",
             textInvert: "#131313",
             "secondary-text": "#ffffff",
-            secondary: "#a8324a",
-            "secondary-opacity": "rgba(168, 50, 74, 0.5)",
+            secondary: "#C5A059",
+            "secondary-opacity": "rgba(197, 160, 89, 0.5)",
             hover: "rgb(255 255 255 / 0.05)",
             focus: "rgb(255 255 255 / 0.1)"
         }

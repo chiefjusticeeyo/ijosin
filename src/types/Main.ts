@@ -402,6 +402,7 @@ export interface ErrorLog {
 export type Popups =
     | "initialize"
     | "ijosin_welcome"
+    | "ijosin_update"
     | "confirm"
     | "custom_text"
     | "import"

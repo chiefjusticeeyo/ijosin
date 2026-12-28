@@ -275,4 +275,63 @@ edit(qd, "    const bookResult = bibleData.bookSearch(searchValue)\n",
 """)
 edit(qd, "                play: !!bookResult.chapter // Auto-play if specific chapter/verse is found? Or maybe just open", "                play: false // Ijosin: open the verse ready to show, never straight to the screen")
 
+# 16. Brand accent everywhere: replace FreeShow pink/purple and the old burgundy with site gold (#C5A059),
+#     and set the base colours of the main window and the phone/stage web apps to charcoal
+import glob as _glob
+GOLD_MAP = [
+    ("#f0008c", "#C5A059"), ("#F0008C", "#C5A059"),
+    ("rgba(240, 0, 140, 0.5)", "rgba(197, 160, 89, 0.5)"), ("rgb(240, 0, 140)", "rgb(197, 160, 89)"),
+    ("#a8324a", "#C5A059"), ("rgba(168, 50, 74, 0.5)", "rgba(197, 160, 89, 0.5)"),
+    ("#8000f0", "#8C6D33"), ("#9000f0", "#97773A"), ("#b300f0", "#A98742"), ("#d100db", "#B9954D"),
+    ("#e800f0", "#D2B06C"), ("rgb(169, 0, 240)", "rgb(140, 109, 51)"),
+]
+_skip = {"src/frontend/components/settings/tabs/defaultThemes.ts"}
+_n = 0
+for _pat in ("src/**/*.svelte", "src/**/*.ts", "src/**/*.css", "public/*.css"):
+    for _f in _glob.glob(os.path.join(root, _pat), recursive=True):
+        _rel = os.path.relpath(_f, root)
+        if _rel in _skip:
+            continue
+        _s = open(_f, encoding="utf-8").read()
+        _o = _s
+        for _a, _b in GOLD_MAP:
+            _s = _s.replace(_a, _b)
+        if _s != _o:
+            open(_f, "w", encoding="utf-8").write(_s)
+            _n += 1
+assert _n >= 10, _n
+# default theme: the remaining burgundy lines were already replaced above except in defaultThemes.ts
+edit("src/frontend/components/settings/tabs/defaultThemes.ts", '''            secondary: "#a8324a",
+            "secondary-opacity": "rgba(168, 50, 74, 0.5)",''', '''            secondary: "#C5A059",
+            "secondary-opacity": "rgba(197, 160, 89, 0.5)",''')
+BASE_VARS = [("--primary: #242832", "--primary: #222222"), ("--primary-lighter: #2f3542", "--primary-lighter: #2e2e2e"),
+             ("--primary-darker: #191923", "--primary-darker: #1a1a1a"), ("--primary-darkest: #12121c", "--primary-darkest: #121212"),
+             ("--text: #f0f0ff", "--text: #fdfdfc"), ("--transparent: #232530", "--transparent: #262626"), ("--accent: #90caf9", "--accent: #D9BC82")]
+for _f in ["public/global.css"] + [os.path.relpath(p, root) for p in _glob.glob(os.path.join(root, "src/server/*/App.svelte"))]:
+    _p = os.path.join(root, _f)
+    _s = open(_p, encoding="utf-8").read()
+    for _a, _b in BASE_VARS:
+        _s = _s.replace(_a, _b)
+    open(_p, "w", encoding="utf-8").write(_s)
+
+# 17. Update notice: check justiceelliseyo.com for a newer build when online, offer the download page
+shutil.copy(os.path.join(FILES, "IjosinUpdate.svelte"), os.path.join(root, "src/frontend/components/main/popups/IjosinUpdate.svelte"))
+edit("src/frontend/utils/popup.ts", 'import IjosinWelcome from "../components/main/popups/IjosinWelcome.svelte"\n',
+     'import IjosinWelcome from "../components/main/popups/IjosinWelcome.svelte"\nimport IjosinUpdate from "../components/main/popups/IjosinUpdate.svelte"\n')
+edit("src/frontend/utils/popup.ts", "    ijosin_welcome: IjosinWelcome,\n", "    ijosin_welcome: IjosinWelcome,\n    ijosin_update: IjosinUpdate,\n")
+edit("src/types/Main.ts", '    | "ijosin_welcome"\n', '    | "ijosin_welcome"\n    | "ijosin_update"\n')
+edit("public/lang/en.json", '"ijosin_welcome": "Bring in your church\'s songs and Bible",', '"ijosin_welcome": "Bring in your church\'s songs and Bible",\n        "ijosin_update": "New version of Ijosin",')
+edit("src/frontend/utils/startup.ts", "    setInterval(() => checkRamUsage(), 600000)\n}\n",
+     '    setInterval(() => checkRamUsage(), 600000)\n\n    // Ijosin: update notice (reads one file on justiceelliseyo.com, sends nothing about the church)\n    setTimeout(() => import("../ijosin/features").then((m) => m.checkForIjosinUpdate()), 20000)\n}\n')
+
+# 18. Dark text on gold buttons and toggles (gold is too light for white text)
+edit("src/frontend/App.svelte", '    $: secondaryContrast = `--secondary-text: ${contrastColor === "#000000" ? "#131313" : "#f0f0ff"};`',
+     '    // Ijosin: dark text on light accents such as gold (FreeShow switches only above 186)\n    $: secondaryLight = (() => { const h = ($themes[$theme]?.colors?.secondary || "").replace("#", ""); if (h.length !== 6) return false; const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16); return r * 0.299 + g * 0.587 + b * 0.114 > 150 })()\n    $: secondaryContrast = `--secondary-text: ${contrastColor === "#000000" || secondaryLight ? "#131313" : "#f0f0ff"};`')
+
+# 19. Ctrl+A then Backspace (or Delete) on the open song closes it, keeping all its slides
+edit("src/frontend/utils/shortcuts.ts", '    Delete: () => (get(contextActive) ? null : deleteAction(get(selected), "remove")),',
+     '    Delete: () => {\n        if (get(contextActive)) return\n        // Ijosin: all slides of the open song selected (Ctrl+A) closes the song instead of removing every slide\n        if (closeSongIfAllSlidesSelected()) return\n        deleteAction(get(selected), "remove")\n    },')
+edit("src/frontend/utils/shortcuts.ts", 'import { copy, cut, deleteAction, duplicate, paste, selectAll } from "../components/helpers/clipboard"\n',
+     'import { copy, cut, deleteAction, duplicate, paste, selectAll } from "../components/helpers/clipboard"\nimport { closeSongIfAllSlidesSelected } from "../ijosin/features"\n')
+
 print("Rebrand applied")

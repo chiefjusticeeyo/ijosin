@@ -107,6 +107,9 @@ async function startupMain() {
     // RAM MONITOR (every 10 minutes)
     setTimeout(() => checkRamUsage(), 10000)
     setInterval(() => checkRamUsage(), 600000)
+
+    // Ijosin: update notice (reads one file on justiceelliseyo.com, sends nothing about the church)
+    setTimeout(() => import("../ijosin/features").then((m) => m.checkForIjosinUpdate()), 20000)
 }
 
 // window focus state
