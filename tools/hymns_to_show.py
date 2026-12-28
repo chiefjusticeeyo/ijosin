@@ -53,8 +53,8 @@ for num, block in enumerate(blocks, 1):
         "name": title, "category": "song", "private": False,
         "settings": {"activeLayout": layout_id, "template": "default"},
         "timestamps": {"created": 1798761600000, "modified": None, "used": None},
-        "quickAccess": {"number": str(num)},
-        "meta": {"title": title, "author": author, "number": str(num), "copyright": f"Public domain ({year})"},
+        "quickAccess": {"number": f"H{num}"},
+        "meta": {"title": title, "author": author, "number": f"H{num}", "copyright": f"Public domain ({year})"},
         "slides": slides,
         "layouts": {layout_id: {"name": "Default", "notes": "", "slides": [{"id": k} for k in order]}},
         "media": {}, "origin": "hymnthem-starter"

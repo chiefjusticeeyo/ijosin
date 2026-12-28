@@ -161,4 +161,24 @@ open(y, "w", encoding="utf-8").write(s)
 # 12. save every 2 minutes by default (power cuts)
 edit("src/electron/data/defaults.ts", 'autosave: "15min",', 'autosave: "2min",')
 
+# 13. Songs of the Church: number call-up for imported SOC PowerPoint/PDF files, and a link to get files
+os.makedirs(os.path.join(root, "src/frontend/hymnthem"), exist_ok=True)
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "files", "songbook.ts"), os.path.join(root, "src/frontend/hymnthem/songbook.ts"))
+edit("src/frontend/converters/imageShow.ts", "    show.name = checkName(name, showId)\n",
+     "    show.name = checkName(name, showId)\n    applySongbookNumber(show, name)\n")
+p = os.path.join(root, "src/frontend/converters/imageShow.ts"); s = open(p, encoding="utf-8").read()
+open(p, "w", encoding="utf-8").write('import { applySongbookNumber } from "../hymnthem/songbook"\n' + s)
+ppt = "src/frontend/converters/powerpoint/powerpointImporter.ts"
+edit(ppt, '            show.origin = "powerpoint"\n', '            show.origin = "powerpoint"\n            applySongbookNumber(show, name)\n')
+edit(ppt, '                show.meta = {\n                    title: meta["dc:title"] || show.name,',
+     '                show.meta = {\n                    ...show.meta,\n                    title: show.meta?.title || meta["dc:title"] || show.name,')
+p = os.path.join(root, ppt); s = open(p, encoding="utf-8").read()
+open(p, "w", encoding="utf-8").write('import { applySongbookNumber } from "../../hymnthem/songbook"\n' + s)
+imp = "src/frontend/components/main/popups/Import.svelte"
+edit(imp, '    import { presentationExtensions } from "../../../values/extensions"\n',
+     '    import { presentationExtensions } from "../../../values/extensions"\n    import { SOC_DOWNLOAD_PAGE, markSocImport } from "../../../hymnthem/songbook"\n')
+soc_block = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "files", "import-soc.svelte"), encoding="utf-8").read()
+edit(imp, '{:else}\n    <div style="display: flex;gap: 5px;">\n        {#each freeshow_primary_formats as format}',
+     '{:else}\n' + soc_block + '    <div style="display: flex;gap: 5px;">\n        {#each freeshow_primary_formats as format}')
+
 print("Rebrand applied")

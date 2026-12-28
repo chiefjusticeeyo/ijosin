@@ -1,3 +1,4 @@
+import { applySongbookNumber } from "../hymnthem/songbook"
 import { uid } from "uid"
 import type { Slide, SlideData } from "../../types/Show"
 import { ShowObj } from "../classes/Show"
@@ -15,6 +16,7 @@ export function createImageShow({ images, name }: { images: string[]; name: stri
     const show = new ShowObj(false, categoryId, layoutId, new Date().getTime(), false)
 
     show.name = checkName(name, showId)
+    applySongbookNumber(show, name)
 
     const backgrounds: any[] = []
     const slides: { [key: string]: Slide } = {}

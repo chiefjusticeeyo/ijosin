@@ -1,3 +1,4 @@
+import { applySongbookNumber } from "../../hymnthem/songbook"
 import { get } from "svelte/store"
 import { uid } from "uid"
 import type { Show, Slide, SlideData } from "../../../types/Show"
@@ -74,12 +75,14 @@ export function convertPowerpoint(files: any[]) {
             const show: Show = new ShowObj(false, categoryId, layoutID, 0, false)
             show.name = checkName(name)
             show.origin = "powerpoint"
+            applySongbookNumber(show, name)
             show.settings.customFonts = fonts
 
             const meta = getCoreProperties(content["docProps/core.xml"])
             if (meta) {
                 show.meta = {
-                    title: meta["dc:title"] || show.name,
+                    ...show.meta,
+                    title: show.meta?.title || meta["dc:title"] || show.name,
                     artist: meta["dc:creator"] || ""
                 }
                 const created = new Date(meta["dcterms:created"] || 0).getTime()
