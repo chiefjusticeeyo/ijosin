@@ -28,8 +28,7 @@
 
         sendMain(Main.REFRESH_SHOWS)
 
-        guideActive.set(true)
-        activePopup.set(null)
+        activePopup.set("ijosin_welcome")
     }
 
     function restore() {

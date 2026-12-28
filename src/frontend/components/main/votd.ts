@@ -13,6 +13,7 @@ const getDayOfYear = () => {
 }
 
 async function fetchData(): Promise<{ text: string; reference: string } | null> {
+    return null // Ijosin: works offline, no online verse of the day
     try {
         const response = await fetch("https://churchapps.github.io/VotdContent/v1/verses.json", { signal: AbortSignal.timeout(15_000) })
         const data = await response.json()

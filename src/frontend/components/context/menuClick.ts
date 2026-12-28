@@ -1,3 +1,4 @@
+import { shareHymnPack } from "../../ijosin/features"
 import { get } from "svelte/store"
 import { uid } from "uid"
 import { EXPORT, OUTPUT } from "../../../types/Channels"
@@ -852,6 +853,10 @@ const clickActions = {
             popupData.set({ type: "show_category", ids })
             activePopup.set("metadata_display")
         }
+    },
+    share_hymn_pack: (obj: ObjData) => {
+        if (obj.sel?.id !== "category_shows" || !obj.sel.data?.length) return
+        shareHymnPack(obj.sel.data)
     },
     use_as_archive: (obj: ObjData) => {
         const categoryStores = {

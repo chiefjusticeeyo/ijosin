@@ -8,6 +8,7 @@
     import MaterialButton from "../../inputs/MaterialButton.svelte"
     import MaterialDropdown from "../../inputs/MaterialDropdown.svelte"
     import MaterialToggleSwitch from "../../inputs/MaterialToggleSwitch.svelte"
+    import { setSlowPcMode } from "../../../ijosin/features"
 
     onMount(() => {
         requestMain(Main.GET_STORE_VALUE, { file: "config", key: "autoErrorReporting" }, (value) => {
@@ -68,14 +69,9 @@
     }
 </script>
 
-<MaterialButton variant="outlined" style="width: 100%;margin-bottom: 20px;" icon="loop" on:click={() => activePopup.set("update_manager")}>
-    <T id="about.check_updates" />
-    <!-- <T id="popup.update_manager" /> -->
-</MaterialButton>
 
 <MaterialToggleSwitch label="settings.popup_before_close" checked={$special.showClosePopup || false} defaultValue={false} on:change={(e) => updateSpecial(e.detail, "showClosePopup")} />
 
-<MaterialToggleSwitch label="settings.auto_error_reporting" checked={autoErrorReporting} defaultValue={true} on:change={toggleAutoErrorReporting} />
 
 <MaterialToggleSwitch label="settings.disable_hardware_acceleration" checked={disableHardwareAcceleration} defaultValue={false} on:change={toggleHardwareAcceleration} />
 
@@ -85,4 +81,4 @@
 
 <!-- Optimized mode is enabled automatically based on the memory usage -->
 <!-- "optimized_mode": "Optimized mode", -->
-<!-- <MaterialToggleSwitch label="settings.optimized_mode" checked={$special.optimizedMode} defaultValue={false} on:change={(e) => updateSpecial(e.detail, "optimizedMode")} /> -->
+<MaterialToggleSwitch label="Slow PC mode (fewer animations and effects)" checked={!!$special.optimizedMode} defaultValue={false} on:change={(e) => setSlowPcMode(e.detail)} />

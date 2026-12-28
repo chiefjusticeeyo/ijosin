@@ -401,6 +401,7 @@ export interface ErrorLog {
 
 export type Popups =
     | "initialize"
+    | "ijosin_welcome"
     | "confirm"
     | "custom_text"
     | "import"

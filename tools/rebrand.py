@@ -43,6 +43,12 @@ open(p, "w", encoding="utf-8").write(s)
 edit("src/frontend/main.ts", "if (import.meta.env.PROD) {\n    Sentry.init(", "if (false) {\n    Sentry.init(")
 edit("src/electron/IPC/responsesMain.ts", '    if (config.get("autoErrorReporting") === false) return', "    return // Ijosin: error reporting off")
 
+# 3b. no usage analytics and no online verse-of-the-day request
+edit("src/frontend/utils/analytics.ts", "function trackEvent(eventName: string, params?: Record<string, any>) {\n    if (get(isDev)) return\n",
+     "function trackEvent(eventName: string, params?: Record<string, any>) {\n    return // Ijosin: no usage analytics\n    if (get(isDev)) return\n")
+edit("src/frontend/components/main/votd.ts", "async function fetchData(): Promise<{ text: string; reference: string } | null> {\n",
+     "async function fetchData(): Promise<{ text: string; reference: string } | null> {\n    return null // Ijosin: works offline, no online verse of the day\n")
+
 # 4. no online update checks (they would point to FreeShow)
 edit("src/electron/utils/updater.ts", "    if (!isProd) return", "    if (!isProd || true) return // Ijosin: offline, no auto-update")
 edit("src/frontend/utils/checkForUpdates.ts", "    if (get(isDev) || get(alertUpdates) === false) return", "    return // Ijosin: offline, no update check")
@@ -134,28 +140,34 @@ edit("src/electron/utils/files.ts",
 p = os.path.join(root, "src/electron/utils/files.ts"); s = open(p, encoding="utf-8").read()
 s += """
 
-// Ijosin: copy the starter hymns shipped with the app into the shows folder, once
+// Ijosin: copy the starter hymns and service slides shipped with the app into the shows folder, once each
 function seedStarterHymns(showsPath: string) {
-    try {
-        const marker = path.join(showsPath, ".ijosin-starter-hymns")
-        if (fs.existsSync(marker)) return
-        const source = path.join(process.resourcesPath || "", "starter-hymns")
-        if (!fs.existsSync(source)) return
-        if (!fs.existsSync(showsPath)) fs.mkdirSync(showsPath, { recursive: true })
-        for (const file of fs.readdirSync(source)) {
-            if (!file.endsWith(".show")) continue
-            const target = path.join(showsPath, file)
-            if (!fs.existsSync(target)) fs.copyFileSync(path.join(source, file), target)
+    const bundles = [
+        { folder: "starter-hymns", marker: ".ijosin-starter-hymns" },
+        { folder: "service-templates", marker: ".ijosin-service-templates" }
+    ]
+    for (const bundle of bundles) {
+        try {
+            const marker = path.join(showsPath, bundle.marker)
+            if (fs.existsSync(marker)) continue
+            const source = path.join(process.resourcesPath || "", bundle.folder)
+            if (!fs.existsSync(source)) continue
+            if (!fs.existsSync(showsPath)) fs.mkdirSync(showsPath, { recursive: true })
+            for (const file of fs.readdirSync(source)) {
+                if (!file.endsWith(".show")) continue
+                const target = path.join(showsPath, file)
+                if (!fs.existsSync(target)) fs.copyFileSync(path.join(source, file), target)
+            }
+            fs.writeFileSync(marker, "Added by Ijosin. Delete this file to add them again.")
+        } catch (err) {
+            console.error("Could not add " + bundle.folder + ":", err)
         }
-        fs.writeFileSync(marker, "Starter hymns added. Delete this file to add them again.")
-    } catch (err) {
-        console.error("Could not add starter hymns:", err)
     }
 }
 """
 open(p, "w", encoding="utf-8").write(s)
 y = os.path.join(root, "config/building/electron-builder.yaml"); s = open(y, encoding="utf-8").read()
-s = s.replace("extraResources:\n", "extraResources:\n    - from: starter-hymns/\n      to: starter-hymns\n      filter:\n          - \"*.show\"\n", 1)
+s = s.replace("extraResources:\n", "extraResources:\n    - from: starter-hymns/\n      to: starter-hymns\n      filter:\n          - \"*.show\"\n    - from: service-templates/\n      to: service-templates\n      filter:\n          - \"*.show\"\n", 1)
 open(y, "w", encoding="utf-8").write(s)
 
 # 12. save every 2 minutes by default (power cuts)
@@ -180,5 +192,87 @@ edit(imp, '    import { presentationExtensions } from "../../../values/extension
 soc_block = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "files", "import-soc.svelte"), encoding="utf-8").read()
 edit(imp, '{:else}\n    <div style="display: flex;gap: 5px;">\n        {#each freeshow_primary_formats as format}',
      '{:else}\n' + soc_block + '    <div style="display: flex;gap: 5px;">\n        {#each freeshow_primary_formats as format}')
+
+# 14. Next release features: welcome guide, slow PC mode, hymn pack sharing, search box
+FILES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "files")
+shutil.copy(os.path.join(FILES, "features.ts"), os.path.join(root, "src/frontend/ijosin/features.ts"))
+shutil.copy(os.path.join(FILES, "IjosinWelcome.svelte"), os.path.join(root, "src/frontend/components/main/popups/IjosinWelcome.svelte"))
+edit("src/frontend/utils/popup.ts", 'import Initialize from "../components/main/popups/Initialize.svelte"\n',
+     'import Initialize from "../components/main/popups/Initialize.svelte"\nimport IjosinWelcome from "../components/main/popups/IjosinWelcome.svelte"\n')
+edit("src/frontend/utils/popup.ts", "    initialize: Initialize,\n", "    initialize: Initialize,\n    ijosin_welcome: IjosinWelcome,\n")
+edit("src/types/Main.ts", '    | "initialize"\n', '    | "initialize"\n    | "ijosin_welcome"\n')
+edit("public/lang/en.json", f'"initialize": "Welcome to {NAME}",', f'"initialize": "Welcome to {NAME}",\n        "ijosin_welcome": "Bring in your church\'s songs and Bible",')
+# after first setup, open the welcome guide (the guided tour starts when it is closed)
+edit("src/frontend/components/main/popups/Initialize.svelte", "        guideActive.set(true)\n        activePopup.set(null)\n", '        activePopup.set("ijosin_welcome")\n')
+# slow PC mode: body class for the control window only
+edit("src/frontend/utils/startup.ts", "    isOptimizedMode.set(shouldBeEnabled)\n",
+     '    isOptimizedMode.set(shouldBeEnabled)\n    if (typeof document !== "undefined" && !get(currentWindow)) document.body.classList.toggle("ijosin-slow-pc", !!shouldBeEnabled)\n')
+p = os.path.join(root, "public/global.css"); s = open(p, encoding="utf-8").read()
+s += "\n/* Ijosin: slow PC mode turns off animations in the control window */\nbody.ijosin-slow-pc *,\nbody.ijosin-slow-pc *::before,\nbody.ijosin-slow-pc *::after {\n    transition: none !important;\n    animation: none !important;\n    box-shadow: none !important;\n}\n"
+open(p, "w", encoding="utf-8").write(s)
+# settings: slow PC switch; no update check or error reporting (both are off in Ijosin)
+o = "src/frontend/components/settings/tabs/Other.svelte"
+edit(o, '<!-- <MaterialToggleSwitch label="settings.optimized_mode" checked={$special.optimizedMode} defaultValue={false} on:change={(e) => updateSpecial(e.detail, "optimizedMode")} /> -->',
+     '<MaterialToggleSwitch label="Slow PC mode (fewer animations and effects)" checked={!!$special.optimizedMode} defaultValue={false} on:change={(e) => setSlowPcMode(e.detail)} />')
+edit(o, '    import MaterialToggleSwitch from "../../inputs/MaterialToggleSwitch.svelte"\n',
+     '    import MaterialToggleSwitch from "../../inputs/MaterialToggleSwitch.svelte"\n    import { setSlowPcMode } from "../../../ijosin/features"\n')
+p = os.path.join(root, o); s = open(p, encoding="utf-8").read()
+s, n = re.subn(r'<MaterialButton variant="outlined" style="width: 100%;margin-bottom: 20px;" icon="loop" on:click=\{\(\) => activePopup.set\("update_manager"\)\}>.*?</MaterialButton>\n', "", s, count=1, flags=re.S)
+assert n == 1, "update button in settings"
+s, n = re.subn(r'<MaterialToggleSwitch label="settings.auto_error_reporting".*?/>\n', "", s, count=1)
+assert n == 1, "error reporting toggle"
+open(p, "w", encoding="utf-8").write(s)
+# hymn pack: right-click a song category > Share as hymn pack
+cm = "src/frontend/components/context/contextMenus.ts"
+edit(cm, '    use_as_archive: { label: "context.use_as_archive", icon: "archive" },\n',
+     '    use_as_archive: { label: "context.use_as_archive", icon: "archive" },\n    share_hymn_pack: { label: "Share as hymn pack", icon: "export" },\n')
+edit(cm, '"metadata_display", "SEPARATOR", "delete", "SEPARATOR", "use_as_archive"],', '"metadata_display", "SEPARATOR", "share_hymn_pack", "SEPARATOR", "delete", "SEPARATOR", "use_as_archive"],')
+mc = "src/frontend/components/context/menuClick.ts"
+edit(mc, "    use_as_archive: (obj: ObjData) => {\n",
+     '    share_hymn_pack: (obj: ObjData) => {\n        if (obj.sel?.id !== "category_shows" || !obj.sel.data?.length) return\n        shareHymnPack(obj.sel.data)\n    },\n    use_as_archive: (obj: ObjData) => {\n')
+p = os.path.join(root, mc); s = open(p, encoding="utf-8").read()
+open(p, "w", encoding="utf-8").write('import { shareHymnPack } from "../../ijosin/features"\n' + s)
+# always-visible search box in the top bar (opens Quick search)
+tp = "src/frontend/components/main/Top.svelte"
+edit(tp, "    import { activeEdit, activePage,", "    import { quickSearchActive } from \"../../stores\"\n    import { activeEdit, activePage,")
+edit(tp, '    <span style="width: var(--navigation-width);justify-content: flex-end;">\n',
+     '    <span style="width: var(--navigation-width);justify-content: flex-end;">\n' + open(os.path.join(FILES, "search-box.svelte"), encoding="utf-8").read())
+p = os.path.join(root, tp); s = open(p, encoding="utf-8").read()
+i = s.rindex("</style>")
+s = s[:i] + open(os.path.join(FILES, "search-box.css"), encoding="utf-8").read() + s[i:]
+open(p, "w", encoding="utf-8").write(s)
+# service slides into the shows list
+
+# 15. Bible verses in the search box (Quick search): turn on the reference search, falling back to the first Bible
+qs = "src/frontend/components/quicksearch/quicksearch.ts"
+edit(qs, 'import { getMediaResults, showResult } from "./quicksearchData"', 'import { getBibleResults, getMediaResults, showResult } from "./quicksearchData"')
+edit(qs, '''    // if (isVisible("bible")) {
+    //     const bibleResults = trimValues(await getBibleResults(searchValue), MAX_RESULTS_LARGE)
+    //     addValues(bibleResults, "bible", "bible")
+    // }''', '''    if (isVisible("bible") && /\\d/.test(rawSearchValue)) {
+        const bibleResults = trimValues(await getBibleResults(rawSearchValue.trim()), MAX_RESULTS_LARGE)
+        addValues(bibleResults, "bible", "bible")
+    }''')
+qd = "src/frontend/components/quicksearch/quicksearchData.ts"
+edit(qd, "    const activeBibleId = get(drawerTabsData).scripture?.activeSubTab\n",
+     "    const activeBibleId = get(drawerTabsData).scripture?.activeSubTab || Object.keys(get(scriptures)).find((id) => !get(scriptures)[id]?.api && !get(scriptures)[id]?.collection)\n")
+edit(qd, "    const bookResult = bibleData.bookSearch(searchValue)\n",
+     """    const bookResult: any = bibleData.bookSearch(searchValue)
+    // Ijosin: read chapter and verses like "John 3:16", "Johanu 3:16-18" or "Psalm 23" from the typed text
+    if (bookResult?.book) {
+        const cv = searchValue.match(/(\\d+)\\s*[:.]\\s*(\\d+)(?:\\s*-\\s*(\\d+))?\\s*$/)
+        const chapterOnly = searchValue.match(/\\s(\\d+)\\s*$/)
+        if (cv) {
+            const start = Number(cv[2])
+            const end = cv[3] ? Number(cv[3]) : start
+            bookResult.chapter = Number(cv[1])
+            bookResult.verses = end >= start ? Array.from({ length: Math.min(end - start + 1, 200) }, (_, i) => start + i) : [start]
+        } else if (chapterOnly) {
+            bookResult.chapter = Number(chapterOnly[1])
+            bookResult.verses = []
+        }
+    }
+""")
+edit(qd, "                play: !!bookResult.chapter // Auto-play if specific chapter/verse is found? Or maybe just open", "                play: false // Ijosin: open the verse ready to show, never straight to the screen")
 
 print("Rebrand applied")

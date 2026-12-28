@@ -10,11 +10,19 @@ Ijosin is based on [FreeShow](https://github.com/ChurchApps/FreeShow) by ChurchA
 
 - Ijosin name, logo and charcoal colour scheme
 - Nine Bibles that work offline, shipped with the app: KJV, ASV, WEB, Berean Standard Bible, Revised Version 1885, Darby (public domain), and the Biblica® Open Yoruba, Igbo and Hausa Contemporary Bibles (CC BY-SA 4.0, from eBible.org). See `bibles/BIBLE-LICENCES.txt`.
-- No error reporting to outside servers, no online update checks, no online video list
+- Yoruba, Igbo and Hausa Bibles show book names in their own language
+- 24 public-domain starter hymns (numbered H1 to H24) and 10 ready-made service slides (welcome, visitors, announcements, birthdays, the Lord's Supper, giving, prayer, sermon, invitation, closing)
+- Songs of the Church: import your own SOC PowerPoint or PDF files and call each hymn up by its SOC number, with a link to get SOC files online
+- A welcome and switch guide on first start, for churches moving from EasyWorship
+- A search box in the top bar that finds hymns by name, number or words, and Bible verses such as John 3:16
+- Hymn pack sharing: right-click a song category to save it as one file another church can open from Import
+- Slow PC mode for older computers (Settings, or the welcome guide)
+- Auto-save every 2 minutes
+- No error reporting to outside servers, no usage analytics, no online update checks, no online verse of the day or video list
 - Its own data folder, so it never mixes with an installed FreeShow
 
 ## Building
 
 The Windows installer is built by GitHub Actions (`.github/workflows/windows-build.yml`) on every push to `main` or by running the workflow by hand. The installer appears as a build artifact named `Ijosin-Windows`.
 
-`tools/rebrand.py` applies all Ijosin changes to a clean FreeShow checkout, so a newer FreeShow release can be rebranded the same way. `tools/to_fsb.py` converts verse-per-line Bible text into the Bible file format the app uses.
+`tools/rebrand.py` applies all Ijosin changes to a clean FreeShow checkout, so a newer FreeShow release can be rebranded the same way. `tools/hymns_to_show.py` and `tools/templates_to_show.py` turn the plain-text hymn and template lists into shows. `tools/to_fsb.py` converts verse-per-line Bible text into the Bible file format the app uses.

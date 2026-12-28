@@ -49,14 +49,28 @@ export async function getBibleResults(searchValue: string) {
     const results: any[] = []
     if (!searchValue || searchValue.length < 2) return results
 
-    const activeBibleId = get(drawerTabsData).scripture?.activeSubTab
+    const activeBibleId = get(drawerTabsData).scripture?.activeSubTab || Object.keys(get(scriptures)).find((id) => !get(scriptures)[id]?.api && !get(scriptures)[id]?.collection)
     if (!activeBibleId) return results
 
     const bibleData = await loadJsonBible(activeBibleId)
     if (!bibleData) return results
 
     // Reference Search
-    const bookResult = bibleData.bookSearch(searchValue)
+    const bookResult: any = bibleData.bookSearch(searchValue)
+    // Ijosin: read chapter and verses like "John 3:16", "Johanu 3:16-18" or "Psalm 23" from the typed text
+    if (bookResult?.book) {
+        const cv = searchValue.match(/(\d+)\s*[:.]\s*(\d+)(?:\s*-\s*(\d+))?\s*$/)
+        const chapterOnly = searchValue.match(/\s(\d+)\s*$/)
+        if (cv) {
+            const start = Number(cv[2])
+            const end = cv[3] ? Number(cv[3]) : start
+            bookResult.chapter = Number(cv[1])
+            bookResult.verses = end >= start ? Array.from({ length: Math.min(end - start + 1, 200) }, (_, i) => start + i) : [start]
+        } else if (chapterOnly) {
+            bookResult.chapter = Number(chapterOnly[1])
+            bookResult.verses = []
+        }
+    }
     if (bookResult && bookResult.book) {
         const Book = await bibleData.getBook(bookResult.book)
         const bookName = Book.name
@@ -113,7 +127,7 @@ export async function getBibleResults(searchValue: string) {
                     chapter: bookResult.chapter || 1, // Default to chapter 1 if only book is searched
                     verses: bookResult.verses?.length ? [bookResult.verses] : [[1]]
                 },
-                play: !!bookResult.chapter // Auto-play if specific chapter/verse is found? Or maybe just open
+                play: false // Ijosin: open the verse ready to show, never straight to the screen
             }
         })
     }

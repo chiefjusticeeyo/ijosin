@@ -1,5 +1,6 @@
 <script lang="ts">
     import { slide } from "svelte/transition"
+    import { quickSearchActive } from "../../stores"
     import { activeEdit, activePage, activeProfile, activeProject, activeShow, cloudUsers, dictionary, drawSettings, drawTool, os, outputDisplay, outputs, paintCache, profiles, saved, settingsTab, shows } from "../../stores"
     import { getCloudUsers } from "../../utils/cloudSync"
     import { translateText } from "../../utils/language"
@@ -113,6 +114,11 @@
         <TopButton id="stage" />
     </span>
     <span style="width: var(--navigation-width);justify-content: flex-end;">
+        <button class="ijosin-search" title="Search songs by number, title or words, Bible verses and more [Ctrl+G]" on:click={() => quickSearchActive.set(true)}>
+            <Icon id="search" size={1.1} white />
+            <span>Search hymns and Bible</span>
+            <kbd>Ctrl+G</kbd>
+        </button>
         <TopButton id="draw" red={$drawTool === "fill" || ($drawTool === "zoom" && $drawSettings.zoom?.size !== 100) || !!($drawTool === "paint" && $paintCache?.length)} hideLabel />
         {#if !settingsDisabled}
             <TopButton id="settings" hideLabel />
@@ -288,5 +294,41 @@
     }
     .user.isSameArea {
         box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    /* Ijosin: always-visible search box */
+    .ijosin-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        align-self: center;
+        height: 28px;
+        min-width: 240px;
+        margin: 0 12px;
+        padding: 0 10px;
+        border: 1px solid rgb(255 255 255 / 0.15);
+        border-radius: 6px;
+        background-color: var(--primary-darker);
+        color: var(--text);
+        font-size: 0.9em;
+        cursor: text;
+        white-space: nowrap;
+        overflow: hidden;
+        -webkit-app-region: no-drag;
+    }
+    .ijosin-search:hover {
+        border-color: var(--secondary);
+    }
+    .ijosin-search span {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: start;
+        opacity: 0.6;
+    }
+    .ijosin-search kbd {
+        opacity: 0.45;
+        font-size: 0.8em;
+        font-family: inherit;
     }
 </style>

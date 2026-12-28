@@ -26,5 +26,25 @@
         </MaterialButton>
     </div>
 
+    <HRule title="Hymn packs and setup" />
+    <div style="display: flex;gap: 5px;margin-bottom: 10px;">
+        <MaterialButton
+            variant="outlined"
+            style="justify-content: start;flex: 1;min-height: 50px;font-weight: normal;"
+            on:click={() => {
+                sendMain(Main.IMPORT, { channel: "freeshow_project", format: { name: "Hymn pack", extensions: ["project", "shows", "json", "zip"], id: "freeshow_project" } })
+                activePopup.set(null)
+            }}
+        >
+            <Icon id="import" size={1.6} white />
+            <p>Open a hymn pack</p>
+        </MaterialButton>
+        <MaterialButton variant="outlined" style="justify-content: start;flex: 1;min-height: 50px;font-weight: normal;" on:click={() => activePopup.set("ijosin_welcome")}>
+            <Icon id="info" size={1.6} white />
+            <p>Open the welcome guide</p>
+        </MaterialButton>
+    </div>
+    <p style="opacity: 0.7;margin-bottom: 10px;">To share your own songs, right-click a song category on the left and choose "Share as hymn pack".</p>
+
     <HRule title="Other files" />
 

@@ -52,7 +52,7 @@ for num, block in enumerate(blocks, 1):
     show = {
         "name": title, "category": "song", "private": False,
         "settings": {"activeLayout": layout_id, "template": "default"},
-        "timestamps": {"created": 1798761600000, "modified": None, "used": None},
+        "timestamps": {"created": 1798416000000, "modified": None, "used": None},
         "quickAccess": {"number": f"H{num}"},
         "meta": {"title": title, "author": author, "number": f"H{num}", "copyright": f"Public domain ({year})"},
         "slides": slides,

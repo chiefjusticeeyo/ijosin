@@ -1506,21 +1506,27 @@ export function specialCaseFixer() {
 }
 
 
-// Ijosin: copy the starter hymns shipped with the app into the shows folder, once
+// Ijosin: copy the starter hymns and service slides shipped with the app into the shows folder, once each
 function seedStarterHymns(showsPath: string) {
-    try {
-        const marker = path.join(showsPath, ".ijosin-starter-hymns")
-        if (fs.existsSync(marker)) return
-        const source = path.join(process.resourcesPath || "", "starter-hymns")
-        if (!fs.existsSync(source)) return
-        if (!fs.existsSync(showsPath)) fs.mkdirSync(showsPath, { recursive: true })
-        for (const file of fs.readdirSync(source)) {
-            if (!file.endsWith(".show")) continue
-            const target = path.join(showsPath, file)
-            if (!fs.existsSync(target)) fs.copyFileSync(path.join(source, file), target)
+    const bundles = [
+        { folder: "starter-hymns", marker: ".ijosin-starter-hymns" },
+        { folder: "service-templates", marker: ".ijosin-service-templates" }
+    ]
+    for (const bundle of bundles) {
+        try {
+            const marker = path.join(showsPath, bundle.marker)
+            if (fs.existsSync(marker)) continue
+            const source = path.join(process.resourcesPath || "", bundle.folder)
+            if (!fs.existsSync(source)) continue
+            if (!fs.existsSync(showsPath)) fs.mkdirSync(showsPath, { recursive: true })
+            for (const file of fs.readdirSync(source)) {
+                if (!file.endsWith(".show")) continue
+                const target = path.join(showsPath, file)
+                if (!fs.existsSync(target)) fs.copyFileSync(path.join(source, file), target)
+            }
+            fs.writeFileSync(marker, "Added by Ijosin. Delete this file to add them again.")
+        } catch (err) {
+            console.error("Could not add " + bundle.folder + ":", err)
         }
-        fs.writeFileSync(marker, "Starter hymns added. Delete this file to add them again.")
-    } catch (err) {
-        console.error("Could not add starter hymns:", err)
     }
 }

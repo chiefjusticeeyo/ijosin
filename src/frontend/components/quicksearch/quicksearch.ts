@@ -58,7 +58,7 @@ import { history } from "../helpers/history"
 import { setDrawerTabData } from "../helpers/historyHelpers"
 import { addStageItem } from "../stage/stage"
 import { Main } from "./../../../types/IPC/Main"
-import { getMediaResults, showResult } from "./quicksearchData"
+import { getBibleResults, getMediaResults, showResult } from "./quicksearchData"
 
 interface QuickSearchValue {
     type: keyof typeof triggerActions
@@ -245,10 +245,10 @@ export async function quicksearch(searchValue: string, categoryFilter: null | Se
     }
 
     // --- BIBLE ---
-    // if (isVisible("bible")) {
-    //     const bibleResults = trimValues(await getBibleResults(searchValue), MAX_RESULTS_LARGE)
-    //     addValues(bibleResults, "bible", "bible")
-    // }
+    if (isVisible("bible") && /\d/.test(rawSearchValue)) {
+        const bibleResults = trimValues(await getBibleResults(rawSearchValue.trim()), MAX_RESULTS_LARGE)
+        addValues(bibleResults, "bible", "bible")
+    }
 
     return values
 

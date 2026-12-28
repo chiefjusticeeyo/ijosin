@@ -26,6 +26,10 @@ extraResources:
       to: starter-hymns
       filter:
           - "*.show"
+    - from: service-templates/
+      to: service-templates
+      filter:
+          - "*.show"
     - from: bibles/
       to: bibles
       filter:

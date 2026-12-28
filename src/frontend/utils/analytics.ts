@@ -6,6 +6,7 @@ const API_SECRET = atob("YlVwZE42bXpRVjYyWDc2d0Z3OGMwZw==")
 const SESSION_ID = Date.now().toString()
 
 function trackEvent(eventName: string, params?: Record<string, any>) {
+    return // Ijosin: no usage analytics
     if (get(isDev)) return
 
     const clientId = get(deviceId)

@@ -135,6 +135,7 @@ export function checkOptimizedMode() {
     if (performanceMode) shouldBeEnabled = true
     if (Object.values(get(outputs) || {}).some((o) => !!o?.rtmpData?.streaming || !!o?.webrtcData?.streaming)) shouldBeEnabled = true
     isOptimizedMode.set(shouldBeEnabled)
+    if (typeof document !== "undefined" && !get(currentWindow)) document.body.classList.toggle("ijosin-slow-pc", !!shouldBeEnabled)
 }
 
 function autoBackup() {
