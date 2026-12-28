@@ -1,4 +1,4 @@
-import { applySongbookNumber } from "../hymnthem/songbook"
+import { applySongbookNumber } from "../ijosin/songbook"
 import { uid } from "uid"
 import type { Slide, SlideData } from "../../types/Show"
 import { ShowObj } from "../classes/Show"

@@ -27,7 +27,7 @@ export async function getUpdateData(currentVersion: string, includeBeta: boolean
 }
 
 export function checkForUpdates(currentVersion: string) {
-    return // Hymnthem: offline, no update check
+    return // Ijosin: offline, no update check
     const includeBeta = currentVersion.includes("-beta") || get(special).betaVersionAlert
 
     getUpdateData(currentVersion, includeBeta)

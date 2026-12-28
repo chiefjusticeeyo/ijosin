@@ -333,7 +333,7 @@ export function loadScripture(msg: { id: string; name: string }) {
     if (bible.error) filePath = path.join(app.getPath("documents"), "Bibles", msg.name + ".fsb")
     bible = loadFile(filePath, msg.id)
 
-    // Hymnthem: Bibles shipped with the app
+    // Ijosin: Bibles shipped with the app
     if (bible.error) bible = loadFile(path.join(process.resourcesPath || "", "bibles", msg.name + ".fsb"), msg.id)
 
     // convert "value" keys to correct "text" key, pre v1.3.0
@@ -537,7 +537,7 @@ export function createLog(err: Error) {
 
 export function autoErrorReport() {
     if (!isProd) return
-    return // Hymnthem: error reporting off
+    return // Ijosin: error reporting off
 
     // prevent random forks from sending error reports
     try {

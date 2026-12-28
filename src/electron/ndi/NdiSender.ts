@@ -90,7 +90,7 @@ export class NdiSender {
     }
 
     static initNameNDI(name?: string, outputName?: string) {
-        return name || `Hymnthem NDI${outputName ? ` - ${outputName}` : ""}`
+        return name || `Ijosin NDI${outputName ? ` - ${outputName}` : ""}`
     }
 
     static isBusyNDI(id: string): boolean {

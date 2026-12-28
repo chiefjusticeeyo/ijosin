@@ -59,7 +59,7 @@ export class OmtSender {
     }
 
     static initNameOMT(name?: string, outputName?: string) {
-        return name || `Hymnthem OMT${outputName ? ` - ${outputName}` : ""}`
+        return name || `Ijosin OMT${outputName ? ` - ${outputName}` : ""}`
     }
 
     static isBusyOMT(id: string): boolean {

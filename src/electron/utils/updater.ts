@@ -5,7 +5,7 @@ import { isProd } from ".."
 // let notification: Notification | null
 
 export default async function checkForUpdates() {
-    if (!isProd || true) return // Hymnthem: offline, no auto-update
+    if (!isProd || true) return // Ijosin: offline, no auto-update
 
     try {
         await autoUpdater.checkForUpdatesAndNotify()

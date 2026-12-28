@@ -1,4 +1,4 @@
-// ----- Hymnthem -----
+// ----- Ijosin -----
 // Songs of the Church (SOC) support: churches import SOC PowerPoint or PDF files they already have.
 // If a file name starts with a number (for example "45 Amazing Grace.pdf", "SOC 045.pptx" or "SOC-45 Title.pdf"),
 // the show gets that number, so the operator can type the number in search to call it up.

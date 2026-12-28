@@ -1,6 +1,6 @@
-Bibles included with Hymnthem
+Bibles included with Ijosin
 
 Public domain: King James Version, American Standard Version (1901), World English Bible, Berean Standard Bible, Revised Version (1885), Darby Translation.
 
 Biblica® Open Yoruba Contemporary Bible (copyright © 2017 Biblica, Inc.), Biblica® Open Igbo Contemporary Bible (copyright © 2020 Biblica, Inc.) and Biblica® Open Hausa Contemporary Bible (copyright © 2020 Biblica, Inc.) are licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence: https://creativecommons.org/licenses/by-sa/4.0/
-Source: eBible.org (text via the BibleNLP eBible corpus). Changes: converted to Hymnthem/FreeShow Bible file format; book names shown in English. Biblica, Inc. does not endorse Hymnthem.
+Source: eBible.org (text via the BibleNLP eBible corpus). Changes: converted to Ijosin/FreeShow Bible file format; book names shown in English. Biblica, Inc. does not endorse Ijosin.

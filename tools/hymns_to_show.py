@@ -1,4 +1,4 @@
-"""Turn starter-hymns.txt into Hymnthem/FreeShow .show files.
+"""Turn starter-hymns.txt into Ijosin/FreeShow .show files.
 Usage: python3 -I hymns_to_show.py <starter-hymns.txt> <out_dir>"""
 import json, os, sys, hashlib, re
 src, out = sys.argv[1], sys.argv[2]
@@ -57,7 +57,7 @@ for num, block in enumerate(blocks, 1):
         "meta": {"title": title, "author": author, "number": f"H{num}", "copyright": f"Public domain ({year})"},
         "slides": slides,
         "layouts": {layout_id: {"name": "Default", "notes": "", "slides": [{"id": k} for k in order]}},
-        "media": {}, "origin": "hymnthem-starter"
+        "media": {}, "origin": "ijosin-starter"
     }
     fname = re.sub(r'[/\\?%*:|"<>]', "", title)
     json.dump([show_id, show], open(os.path.join(out, fname + ".show"), "w", encoding="utf-8"), ensure_ascii=False)

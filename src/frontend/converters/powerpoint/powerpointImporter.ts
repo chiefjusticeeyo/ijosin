@@ -1,4 +1,4 @@
-import { applySongbookNumber } from "../../hymnthem/songbook"
+import { applySongbookNumber } from "../../ijosin/songbook"
 import { get } from "svelte/store"
 import { uid } from "uid"
 import type { Show, Slide, SlideData } from "../../../types/Show"

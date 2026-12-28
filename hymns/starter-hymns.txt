@@ -1,4 +1,4 @@
-# Hymnthem starter hymns. All texts were published before 1929 and are in the public domain.
+# Ijosin starter hymns. All texts were published before 1929 and are in the public domain.
 # Format: "## Title | Author | Year", stanzas separated by blank lines, a stanza starting with "Chorus:" is the refrain.
 
 ## Amazing Grace | John Newton | 1779

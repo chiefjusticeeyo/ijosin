@@ -5,7 +5,7 @@
     import { activePopup, alertMessage, os, popupData } from "../../../stores"
     import { translateText } from "../../../utils/language"
     import { presentationExtensions } from "../../../values/extensions"
-    import { SOC_DOWNLOAD_PAGE, markSocImport } from "../../../hymnthem/songbook"
+    import { SOC_DOWNLOAD_PAGE, markSocImport } from "../../../ijosin/songbook"
     import Icon from "../../helpers/Icon.svelte"
     import HRule from "../../input/HRule.svelte"
     import InputRow from "../../input/InputRow.svelte"

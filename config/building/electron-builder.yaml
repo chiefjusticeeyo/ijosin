@@ -1,6 +1,6 @@
-appId: com.justiceelliseyo.hymnthem
-productName: Hymnthem
-artifactName: Hymnthem-Setup-${version}-${arch}.${ext}
+appId: com.justiceelliseyo.ijosin
+productName: Ijosin
+artifactName: Ijosin-Setup-${version}-${arch}.${ext}
 electronLanguages:
     - en-US
 
@@ -120,4 +120,4 @@ nsis:
     oneClick: false
     allowToChangeInstallationDirectory: true
     createDesktopShortcut: always
-    shortcutName: Hymnthem
+    shortcutName: Ijosin

@@ -1,5 +1,5 @@
 {
-    "name": "hymnthem",
+    "name": "ijosin",
     "version": "1.6.8",
     "private": true,
     "main": "build/electron/index.js",
@@ -160,6 +160,6 @@
     "optionalDependencies": {
         "libspotifyctl": "^0.3.4"
     },
-    "productName": "Hymnthem",
-    "homepage": "https://justiceelliseyo.com/hymnthem.html"
+    "productName": "Ijosin",
+    "homepage": "https://justiceelliseyo.com/ijosin.html"
 }

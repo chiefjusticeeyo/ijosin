@@ -1,12 +1,12 @@
-"""Apply the Hymnthem rebrand to a clean FreeShow checkout.
+"""Apply the Ijosin rebrand to a clean FreeShow checkout.
 Usage: python3 -I rebrand.py <freeshow_dir> <brand_dir> <bibles_dir>
 Each edit asserts that its target text exists, so an upstream change fails loudly."""
 import json, os, re, shutil, sys
 
 root, brand, bibles = (os.path.abspath(p) for p in sys.argv[1:4])
-NAME = "Hymnthem"
+NAME = "Ijosin"
 CREDIT = "Created by Justice Ellis Eyo"
-SITE = "https://justiceelliseyo.com/hymnthem.html"
+SITE = "https://justiceelliseyo.com/ijosin.html"
 CONTACT = "https://justiceelliseyo.com/contact.html"
 
 def edit(rel, old, new, count=1):
@@ -20,7 +20,7 @@ def edit(rel, old, new, count=1):
 # 1. package metadata
 p = os.path.join(root, "package.json")
 pkg = json.load(open(p, encoding="utf-8"))
-pkg["name"] = "hymnthem"
+pkg["name"] = "ijosin"
 pkg["productName"] = NAME
 pkg["description"] = "Free, offline worship presentation for churches. Based on FreeShow."
 pkg["author"] = "Justice Ellis Eyo"
@@ -30,22 +30,22 @@ json.dump(pkg, open(p, "w", encoding="utf-8"), indent=4, ensure_ascii=False)
 
 # 2. installer config
 y = "config/building/electron-builder.yaml"
-edit(y, "appId: app.freeshow", "appId: com.justiceelliseyo.hymnthem")
+edit(y, "appId: app.freeshow", "appId: com.justiceelliseyo.ijosin")
 edit(y, "productName: FreeShow", f"productName: {NAME}")
-edit(y, "artifactName: FreeShow-${version}-${arch}.${ext}", "artifactName: Hymnthem-Setup-${version}-${arch}.${ext}")
+edit(y, "artifactName: FreeShow-${version}-${arch}.${ext}", "artifactName: Ijosin-Setup-${version}-${arch}.${ext}")
 p = os.path.join(root, y); s = open(p, encoding="utf-8").read()
 s = re.sub(r"    azureSignOptions:\n(        .*\n)+", "", s)
 s = s.replace("extraResources:\n", "extraResources:\n    - from: bibles/\n      to: bibles\n      filter:\n          - \"*.fsb\"\n          - \"*.txt\"\n", 1)
-s += "\nnsis:\n    oneClick: false\n    allowToChangeInstallationDirectory: true\n    createDesktopShortcut: always\n    shortcutName: Hymnthem\n"
+s += "\nnsis:\n    oneClick: false\n    allowToChangeInstallationDirectory: true\n    createDesktopShortcut: always\n    shortcutName: Ijosin\n"
 open(p, "w", encoding="utf-8").write(s)
 
 # 3. no error reporting to FreeShow's servers
 edit("src/frontend/main.ts", "if (import.meta.env.PROD) {\n    Sentry.init(", "if (false) {\n    Sentry.init(")
-edit("src/electron/IPC/responsesMain.ts", '    if (config.get("autoErrorReporting") === false) return', "    return // Hymnthem: error reporting off")
+edit("src/electron/IPC/responsesMain.ts", '    if (config.get("autoErrorReporting") === false) return', "    return // Ijosin: error reporting off")
 
 # 4. no online update checks (they would point to FreeShow)
-edit("src/electron/utils/updater.ts", "    if (!isProd) return", "    if (!isProd || true) return // Hymnthem: offline, no auto-update")
-edit("src/frontend/utils/checkForUpdates.ts", "    if (get(isDev) || get(alertUpdates) === false) return", "    return // Hymnthem: offline, no update check")
+edit("src/electron/utils/updater.ts", "    if (!isProd) return", "    if (!isProd || true) return // Ijosin: offline, no auto-update")
+edit("src/frontend/utils/checkForUpdates.ts", "    if (get(isDev) || get(alertUpdates) === false) return", "    return // Ijosin: offline, no update check")
 
 # 5. own data folder, so it never mixes with an installed FreeShow
 edit("src/electron/utils/files.ts", 'const appFolderName = "FreeShow"', f'const appFolderName = "{NAME}"')
@@ -54,7 +54,7 @@ edit("src/electron/data/store.ts", 'path.join(downloadsPath, "FreeShow")', f'pat
 # 6. bundled offline Bibles: fall back to the copies shipped with the app
 edit("src/electron/IPC/responsesMain.ts",
      "    bible = loadFile(filePath, msg.id)\n\n    // convert",
-     "    bible = loadFile(filePath, msg.id)\n\n    // Hymnthem: Bibles shipped with the app\n    if (bible.error) bible = loadFile(path.join(process.resourcesPath || \"\", \"bibles\", msg.name + \".fsb\"), msg.id)\n\n    // convert")
+     "    bible = loadFile(filePath, msg.id)\n\n    // Ijosin: Bibles shipped with the app\n    if (bible.error) bible = loadFile(path.join(process.resourcesPath || \"\", \"bibles\", msg.name + \".fsb\"), msg.id)\n\n    // convert")
 index = json.load(open(os.path.join(bibles, "index.json"), encoding="utf-8"))
 entries = ",\n".join(f'        "{b["id"]}": {{ name: {json.dumps(b["name"])}, id: "{b["id"]}" }}' for b in index)
 p = os.path.join(root, "src/electron/data/defaults.ts"); s = open(p, encoding="utf-8").read()
@@ -100,16 +100,16 @@ open(p, "w", encoding="utf-8").write(s)
 # 9. About screen: credit, support links, and the required FreeShow credit
 a = "src/frontend/components/main/popups/About.svelte"
 edit(a, '''        <img style="height: 35px;" src="./import-logos/freeshow.webp" alt="FreeShow-logo" draggable={false} />
-        <h1 style="color: var(--text);font-size: 1.7em;">FreeShow</h1>''', f'''        <img style="height: 35px;" src="./hymnthem-logo.png" alt="{NAME} logo" draggable={{false}} />
+        <h1 style="color: var(--text);font-size: 1.7em;">FreeShow</h1>''', f'''        <img style="height: 35px;" src="./ijosin-logo.png" alt="{NAME} logo" draggable={{false}} />
         <h1 style="color: var(--text);font-size: 1.7em;">{NAME}</h1>''')
 p = os.path.join(root, a); s = open(p, encoding="utf-8").read()
 s, n = re.subn(r'        <MaterialButton variant="outlined".*?</MaterialButton>\n', "", s, count=1, flags=re.S)
 assert n == 1, "update button"
 s, n = re.subn(r'    <div class="text">\n.*?\n    </div>\n\n    <hr />', f'''    <div class="text">
         <div>{CREDIT}.</div>
-        <div>• Download, guides and updates: <Link url="{SITE}">justiceelliseyo.com/hymnthem</Link></div>
-        <div>• Questions or problems: <Link url="{CONTACT}">contact form</Link> (choose Hymnthem)</div>
-        <div style="margin-top: 8px;opacity: 0.8;">• Based on <Link url="https://freeshow.app/">FreeShow</Link> by ChurchApps, free software under the GNU GPL v3. Hymnthem is also free software under the same licence.</div>
+        <div>• Download, guides and updates: <Link url="{SITE}">justiceelliseyo.com/ijosin</Link></div>
+        <div>• Questions or problems: <Link url="{CONTACT}">contact form</Link> (choose Ijosin)</div>
+        <div style="margin-top: 8px;opacity: 0.8;">• Based on <Link url="https://freeshow.app/">FreeShow</Link> by ChurchApps, free software under the GNU GPL v3. Ijosin is also free software under the same licence.</div>
         <div style="opacity: 0.8;">• Yoruba, Igbo and Hausa Bibles: Biblica® Open Contemporary Bibles, CC BY-SA 4.0, from eBible.org. English Bibles are public domain.</div>
     </div>
 
@@ -121,7 +121,7 @@ open(p, "w", encoding="utf-8").write(s)
 pub = os.path.join(root, "public")
 shutil.copy(os.path.join(brand, "logo.png"), os.path.join(pub, "icon.png"))
 shutil.copy(os.path.join(brand, "logo.png"), os.path.join(pub, "512x512.png"))
-shutil.copy(os.path.join(brand, "logo.png"), os.path.join(pub, "hymnthem-logo.png"))
+shutil.copy(os.path.join(brand, "logo.png"), os.path.join(pub, "ijosin-logo.png"))
 shutil.copy(os.path.join(brand, "icon.ico"), os.path.join(pub, "icon.ico"))
 dst = os.path.join(root, "bibles"); os.makedirs(dst, exist_ok=True)
 for f in os.listdir(bibles):
@@ -134,10 +134,10 @@ edit("src/electron/utils/files.ts",
 p = os.path.join(root, "src/electron/utils/files.ts"); s = open(p, encoding="utf-8").read()
 s += """
 
-// Hymnthem: copy the starter hymns shipped with the app into the shows folder, once
+// Ijosin: copy the starter hymns shipped with the app into the shows folder, once
 function seedStarterHymns(showsPath: string) {
     try {
-        const marker = path.join(showsPath, ".hymnthem-starter-hymns")
+        const marker = path.join(showsPath, ".ijosin-starter-hymns")
         if (fs.existsSync(marker)) return
         const source = path.join(process.resourcesPath || "", "starter-hymns")
         if (!fs.existsSync(source)) return
@@ -162,21 +162,21 @@ open(y, "w", encoding="utf-8").write(s)
 edit("src/electron/data/defaults.ts", 'autosave: "15min",', 'autosave: "2min",')
 
 # 13. Songs of the Church: number call-up for imported SOC PowerPoint/PDF files, and a link to get files
-os.makedirs(os.path.join(root, "src/frontend/hymnthem"), exist_ok=True)
-shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "files", "songbook.ts"), os.path.join(root, "src/frontend/hymnthem/songbook.ts"))
+os.makedirs(os.path.join(root, "src/frontend/ijosin"), exist_ok=True)
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "files", "songbook.ts"), os.path.join(root, "src/frontend/ijosin/songbook.ts"))
 edit("src/frontend/converters/imageShow.ts", "    show.name = checkName(name, showId)\n",
      "    show.name = checkName(name, showId)\n    applySongbookNumber(show, name)\n")
 p = os.path.join(root, "src/frontend/converters/imageShow.ts"); s = open(p, encoding="utf-8").read()
-open(p, "w", encoding="utf-8").write('import { applySongbookNumber } from "../hymnthem/songbook"\n' + s)
+open(p, "w", encoding="utf-8").write('import { applySongbookNumber } from "../ijosin/songbook"\n' + s)
 ppt = "src/frontend/converters/powerpoint/powerpointImporter.ts"
 edit(ppt, '            show.origin = "powerpoint"\n', '            show.origin = "powerpoint"\n            applySongbookNumber(show, name)\n')
 edit(ppt, '                show.meta = {\n                    title: meta["dc:title"] || show.name,',
      '                show.meta = {\n                    ...show.meta,\n                    title: show.meta?.title || meta["dc:title"] || show.name,')
 p = os.path.join(root, ppt); s = open(p, encoding="utf-8").read()
-open(p, "w", encoding="utf-8").write('import { applySongbookNumber } from "../../hymnthem/songbook"\n' + s)
+open(p, "w", encoding="utf-8").write('import { applySongbookNumber } from "../../ijosin/songbook"\n' + s)
 imp = "src/frontend/components/main/popups/Import.svelte"
 edit(imp, '    import { presentationExtensions } from "../../../values/extensions"\n',
-     '    import { presentationExtensions } from "../../../values/extensions"\n    import { SOC_DOWNLOAD_PAGE, markSocImport } from "../../../hymnthem/songbook"\n')
+     '    import { presentationExtensions } from "../../../values/extensions"\n    import { SOC_DOWNLOAD_PAGE, markSocImport } from "../../../ijosin/songbook"\n')
 soc_block = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "files", "import-soc.svelte"), encoding="utf-8").read()
 edit(imp, '{:else}\n    <div style="display: flex;gap: 5px;">\n        {#each freeshow_primary_formats as format}',
      '{:else}\n' + soc_block + '    <div style="display: flex;gap: 5px;">\n        {#each freeshow_primary_formats as format}')

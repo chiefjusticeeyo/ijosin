@@ -380,7 +380,7 @@ export function getDefaultDataFolderRoot() {
     const documentsPath = getMediaFolderPath("documents")
     if (!documentsPath) return appDataPath
 
-    const appFolderName = "Hymnthem"
+    const appFolderName = "Ijosin"
     const fullPath = path.join(documentsPath, appFolderName)
 
     try {
@@ -1506,10 +1506,10 @@ export function specialCaseFixer() {
 }
 
 
-// Hymnthem: copy the starter hymns shipped with the app into the shows folder, once
+// Ijosin: copy the starter hymns shipped with the app into the shows folder, once
 function seedStarterHymns(showsPath: string) {
     try {
-        const marker = path.join(showsPath, ".hymnthem-starter-hymns")
+        const marker = path.join(showsPath, ".ijosin-starter-hymns")
         if (fs.existsSync(marker)) return
         const source = path.join(process.resourcesPath || "", "starter-hymns")
         if (!fs.existsSync(source)) return
