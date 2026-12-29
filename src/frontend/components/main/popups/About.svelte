@@ -25,7 +25,7 @@
 <div style="text-align: center;">
     <div class="logo">
         <img style="height: 35px;" src="./ijosin-logo.png" alt="Ijosin Deck logo" draggable={false} />
-        <h1 style="color: var(--text);font-size: 1.7em;">Ijosin Deck</h1>
+        <h1 style="font-size: 1.7em;" class="ij-gold-text">Ijosin Deck</h1>
     </div>
 
     <p style="font-size: 0.8em;margin-top: 2px;">

@@ -102,7 +102,7 @@
             <div class="unsaved" />
         {/if}
         <!-- logo -->
-        <h1 style="align-self: center;width: 100%;padding: 0px 10px;text-align: center;font-size: 1.8em;">Ijosin Deck</h1>
+        <h1 style="align-self: center;width: 100%;padding: 0px 10px;text-align: center;font-size: 1.8em;" class="ij-gold-text">Ijosin Deck</h1>
         <!-- <div class="logo">
             <img style="height: 35px;" src="./import-logos/freeshow.webp" alt="FreeShow-logo" draggable={false} />
             <h1 style="color: var(--text);font-size: 1.7em;">FreeShow</h1>
@@ -174,12 +174,24 @@
         height: 40px;
 
         box-shadow: 0 0 4px rgb(0 0 0 / 0.4);
+        /* Ijosin: charcoal gradient with a gold line underneath */
+        background: linear-gradient(180deg, #2c2c2c 0%, #1b1b1b 100%);
 
         /* disabled because it's causing unexpected behaviour in Windows 11 */
         /* -webkit-app-region: drag; */
     }
     .top span {
         display: flex;
+    }
+    .top::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent 0%, rgb(197 160 89 / 0.35) 15%, #c5a059 50%, rgb(197 160 89 / 0.35) 85%, transparent 100%);
     }
 
     .top.drag {

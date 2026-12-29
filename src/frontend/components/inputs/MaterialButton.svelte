@@ -99,7 +99,7 @@
     class:red
     {disabled}
     style="
-    background: {variant === 'contained' ? (gradient ? 'linear-gradient(160deg, #8C6D33 0%, #97773A 10%, #A98742 30%, #B9954D 50%, #C5A059 100%)' : 'var(--secondary)') : variant === 'outlined' ? 'var(--primary-darkest)' : 'transparent'};
+    background: {variant === 'contained' ? 'linear-gradient(160deg, color-mix(in srgb, var(--secondary) 72%, black) 0%, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 78%, white) 100%)' : variant === 'outlined' ? 'var(--primary-darkest)' : 'transparent'};
     color: {variant === 'contained' ? 'var(--secondary-text)' : white ? 'var(--text)' : 'var(--text)'};
     border-color: {white ? 'rgb(255 255 255 / 0.08)' : variant === 'outlined' ? 'var(--primary-lighter)' : 'transparent'};
     {$$props.style || ''}
@@ -180,6 +180,7 @@
     }
     .highlight.active {
         background-color: var(--secondary);
+        background-image: linear-gradient(90deg, color-mix(in srgb, var(--secondary) 70%, black), var(--secondary), color-mix(in srgb, var(--secondary) 70%, white));
 
         box-shadow: 0 0 3px rgb(255 255 255 / 0.2);
     }
@@ -194,6 +195,7 @@
     button.tab.isActive {
         border: none !important;
         border-left: 4px solid var(--secondary) !important;
+        border-image: linear-gradient(180deg, color-mix(in srgb, var(--secondary) 70%, white), var(--secondary), color-mix(in srgb, var(--secondary) 65%, black)) 1 !important;
     }
     button.tab:not(.outlined) {
         border-left: 4px solid var(--primary-darker);

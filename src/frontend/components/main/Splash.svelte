@@ -47,7 +47,8 @@
 </script>
 
 <Center class="context #splash">
-    <h1>Ijosin Deck</h1>
+    <h1 class="ij-gold-text">Ijosin Deck</h1>
+    <div class="ij-rule" />
     <p style="opacity: 0.7;">v{$version}</p>
     {#if $special.splashText}
         <p style="padding-top: 30px">
@@ -106,6 +107,17 @@
 
     p {
         overflow: initial;
+    }
+
+    .ij-rule {
+        width: 160px;
+        height: 2px;
+        margin: 6px 0 4px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #c5a059, transparent);
+    }
+    :global(.loader.\#splash) {
+        background: radial-gradient(ellipse at 50% 30%, rgb(197 160 89 / 0.07) 0%, transparent 60%);
     }
 
     .buttons {

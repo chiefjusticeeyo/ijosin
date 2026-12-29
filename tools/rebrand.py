@@ -377,4 +377,75 @@ edit(w, "<p>Ijosin is ready,", f"<p>{DECK} is ready,")
 edit(w, "<p>Start using Ijosin</p>", f"<p>Start using {DECK}</p>")
 edit("src/frontend/components/main/popups/IjosinUpdate.svelte", "A new version of Ijosin{", f"A new version of {DECK}{{")
 
+# 22. Black and gold gradients, used sparingly: brand name, top bar, active markers, gold buttons
+GOLD_TEXT = "background: linear-gradient(135deg, #E9D3A0 0%, #C5A059 48%, #8C6D33 100%);-webkit-background-clip: text;background-clip: text;color: transparent;"
+with open(os.path.join(root, "public/global.css"), "a", encoding="utf-8") as fh:
+    fh.write("""
+/* Ijosin Deck: black and gold gradients */
+.ij-gold-text {
+    background: linear-gradient(135deg, #e9d3a0 0%, #c5a059 48%, #8c6d33 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+""")
+edit("src/frontend/components/main/Top.svelte", f'font-size: 1.8em;">{DECK}</h1>', f'font-size: 1.8em;" class="ij-gold-text">{DECK}</h1>')
+edit("src/frontend/components/main/Top.svelte", """        box-shadow: 0 0 4px rgb(0 0 0 / 0.4);
+""", """        box-shadow: 0 0 4px rgb(0 0 0 / 0.4);
+        /* Ijosin: charcoal gradient with a gold line underneath */
+        background: linear-gradient(180deg, #2c2c2c 0%, #1b1b1b 100%);
+""")
+edit("src/frontend/components/main/Top.svelte", """    .top span {
+        display: flex;
+    }
+""", """    .top span {
+        display: flex;
+    }
+    .top::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        pointer-events: none;
+        background: linear-gradient(90deg, transparent 0%, rgb(197 160 89 / 0.35) 15%, #c5a059 50%, rgb(197 160 89 / 0.35) 85%, transparent 100%);
+    }
+""")
+edit("src/frontend/components/main/ProfileSelector.svelte", f"<h1>{DECK}</h1>", f'<h1 class="ij-gold-text">{DECK}</h1>')
+sp = "src/frontend/components/main/Splash.svelte"
+edit(sp, f"<h1>{DECK}</h1>", f'<h1 class="ij-gold-text">{DECK}</h1>\n    <div class="ij-rule" />')
+edit(sp, """    p {
+        overflow: initial;
+    }
+""", """    p {
+        overflow: initial;
+    }
+
+    .ij-rule {
+        width: 160px;
+        height: 2px;
+        margin: 6px 0 4px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #c5a059, transparent);
+    }
+    :global(.loader.\\#splash) {
+        background: radial-gradient(ellipse at 50% 30%, rgb(197 160 89 / 0.07) 0%, transparent 60%);
+    }
+""")
+edit("src/frontend/components/main/popups/About.svelte", f'<h1 style="color: var(--text);font-size: 1.7em;">{DECK}</h1>', f'<h1 style="font-size: 1.7em;" class="ij-gold-text">{DECK}</h1>')
+mb = "src/frontend/components/inputs/MaterialButton.svelte"
+edit(mb, "(gradient ? 'linear-gradient(160deg, #8C6D33 0%, #97773A 10%, #A98742 30%, #B9954D 50%, #C5A059 100%)' : 'var(--secondary)')",
+     "'linear-gradient(160deg, color-mix(in srgb, var(--secondary) 72%, black) 0%, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 78%, white) 100%)'")
+edit(mb, """    .highlight.active {
+        background-color: var(--secondary);
+""", """    .highlight.active {
+        background-color: var(--secondary);
+        background-image: linear-gradient(90deg, color-mix(in srgb, var(--secondary) 70%, black), var(--secondary), color-mix(in srgb, var(--secondary) 70%, white));
+""")
+edit(mb, """        border-left: 4px solid var(--secondary) !important;
+    }""", """        border-left: 4px solid var(--secondary) !important;
+        border-image: linear-gradient(180deg, color-mix(in srgb, var(--secondary) 70%, white), var(--secondary), color-mix(in srgb, var(--secondary) 65%, black)) 1 !important;
+    }""")
+
 print("Rebrand applied")

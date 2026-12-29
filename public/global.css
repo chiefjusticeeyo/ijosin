@@ -170,3 +170,11 @@ body.ijosin-slow-pc *::after {
     animation: none !important;
     box-shadow: none !important;
 }
+
+/* Ijosin Deck: black and gold gradients */
+.ij-gold-text {
+    background: linear-gradient(135deg, #e9d3a0 0%, #c5a059 48%, #8c6d33 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
