@@ -19,7 +19,7 @@
 </script>
 
 <div class="main">
-    <p>A new version of Ijosin{$ijosinUpdate?.version ? " (" + $ijosinUpdate.version + ")" : ""} is ready to download. Your songs, Bibles and settings stay as they are when you install it.</p>
+    <p>A new version of Ijosin Deck{$ijosinUpdate?.version ? " (" + $ijosinUpdate.version + ")" : ""} is ready to download. Your songs, Bibles and settings stay as they are when you install it.</p>
     {#if $ijosinUpdate?.notes}<p class="notes">{$ijosinUpdate.notes}</p>{/if}
     <div class="row">
         <MaterialButton variant="contained" style="flex: 1;" on:click={download}>

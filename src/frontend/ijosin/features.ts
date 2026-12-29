@@ -48,7 +48,7 @@ export async function shareHymnPack(categoryIds: string[]) {
 // ----- Update notice -----
 // When the computer is online, Ijosin reads one small file on justiceelliseyo.com that names the newest build.
 // It sends nothing about the church. If a newer build exists, a notice offers the download page.
-export const IJOSIN_BUILD = 2 // raise by one for every new installer, and match it in ijosin-latest.php on the site
+export const IJOSIN_BUILD = 3 // raise by one for every new installer, and match it in ijosin-latest.php on the site
 const UPDATE_URL = "https://justiceelliseyo.com/ijosin-latest.php"
 const SITE = "https://justiceelliseyo.com/"
 export const ijosinUpdate = writable<{ build: number; version: string; notes: string; url: string } | null>(null)

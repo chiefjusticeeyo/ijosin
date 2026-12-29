@@ -39,7 +39,7 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: Ijosin-Windows
+          name: Ijosin-Deck-Windows
           path: dist/*.exe
           if-no-files-found: error
           retention-days: 30
@@ -51,7 +51,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $exe = Get-ChildItem dist/*.exe | Select-Object -First 1
-          Copy-Item $exe.FullName dist/Ijosin-Setup.exe
-          $hash = (Get-FileHash dist/Ijosin-Setup.exe -Algorithm SHA256).Hash
+          Copy-Item $exe.FullName dist/Ijosin-Deck-Setup.exe
+          $hash = (Get-FileHash dist/Ijosin-Deck-Setup.exe -Algorithm SHA256).Hash
+          "$hash  Ijosin-Deck-Setup.exe" | Out-File -Encoding ascii dist/Ijosin-Deck-Setup.exe.sha256
+          # Same file under the old name, so links to Ijosin-Setup.exe keep getting the newest version
+          Copy-Item dist/Ijosin-Deck-Setup.exe dist/Ijosin-Setup.exe
           "$hash  Ijosin-Setup.exe" | Out-File -Encoding ascii dist/Ijosin-Setup.exe.sha256
-          gh release upload "${{ github.event.release.tag_name }}" dist/Ijosin-Setup.exe dist/Ijosin-Setup.exe.sha256 --clobber --repo "${{ github.repository }}"
+          gh release upload "${{ github.event.release.tag_name }}" dist/Ijosin-Deck-Setup.exe dist/Ijosin-Deck-Setup.exe.sha256 dist/Ijosin-Setup.exe dist/Ijosin-Setup.exe.sha256 --clobber --repo "${{ github.repository }}"

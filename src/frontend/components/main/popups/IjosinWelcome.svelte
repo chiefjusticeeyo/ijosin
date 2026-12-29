@@ -62,7 +62,7 @@
 </script>
 
 <div class="main">
-    <p>Ijosin is ready, with 24 hymns, service slides and 9 Bibles that work without internet. These steps bring in what your church already uses. You can skip any of them and come back later from <b>Import</b>.</p>
+    <p>Ijosin Deck is ready, with 24 hymns, service slides and 9 Bibles that work without internet. These steps bring in what your church already uses. You can skip any of them and come back later from <b>Import</b>.</p>
 
     <HRule title="1. Bring your songs from EasyWorship" />
     <div class="row">
@@ -103,7 +103,7 @@
 
     <MaterialButton variant="outlined" style="font-size: 1.4em;padding: 12px;margin-top: 20px;" on:click={done} white>
         <Icon id="check" size={2} />
-        <p>Start using Ijosin</p>
+        <p>Start using Ijosin Deck</p>
     </MaterialButton>
 </div>
 

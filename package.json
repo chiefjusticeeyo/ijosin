@@ -3,7 +3,7 @@
     "version": "1.6.8",
     "private": true,
     "main": "build/electron/index.js",
-    "description": "Free, offline worship presentation for churches. Based on FreeShow.",
+    "description": "Ijosin Deck: free, offline worship presentation for churches. Based on FreeShow.",
     "author": "Justice Ellis Eyo",
     "license": "GPL-3.0",
     "engines": {
@@ -160,6 +160,6 @@
     "optionalDependencies": {
         "libspotifyctl": "^0.3.4"
     },
-    "productName": "Ijosin",
+    "productName": "Ijosin Deck",
     "homepage": "https://justiceelliseyo.com/ijosin.html"
 }

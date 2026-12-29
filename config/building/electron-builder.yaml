@@ -1,6 +1,6 @@
 appId: com.justiceelliseyo.ijosin
-productName: Ijosin
-artifactName: Ijosin-Setup-${version}-${arch}.${ext}
+productName: Ijosin Deck
+artifactName: Ijosin-Deck-Setup-${version}-${arch}.${ext}
 electronLanguages:
     - en-US
 
@@ -124,4 +124,4 @@ nsis:
     oneClick: false
     allowToChangeInstallationDirectory: true
     createDesktopShortcut: always
-    shortcutName: Ijosin
+    shortcutName: Ijosin Deck

@@ -1,4 +1,4 @@
-# Ijosin
+# Ijosin Deck
 
 Free, offline worship presentation for churches: hymns and song lyrics, Bible verses, pictures and video on a second screen, with a stage view and a phone remote over local Wi-Fi.
 
@@ -6,7 +6,7 @@ Created by Justice Ellis Eyo.
 
 ## What's different from FreeShow
 
-Ijosin is based on [FreeShow](https://github.com/ChurchApps/FreeShow) by ChurchApps (version 1.6.8), free software under the GNU GPL v3. Ijosin is released under the same licence (see LICENSE). Changes:
+Ijosin Deck (formerly Ijosin; Ijosin is now the name of the family of apps) is based on [FreeShow](https://github.com/ChurchApps/FreeShow) by ChurchApps (version 1.6.8), free software under the GNU GPL v3. Ijosin is released under the same licence (see LICENSE). Changes:
 
 - Ijosin name, logo and charcoal and gold colour scheme, in the app and its phone remote and stage pages
 - Nine Bibles that work offline, shipped with the app: KJV, ASV, WEB, Berean Standard Bible, Revised Version 1885, Darby (public domain), and the Biblica® Open Yoruba, Igbo and Hausa Contemporary Bibles (CC BY-SA 4.0, from eBible.org). See `bibles/BIBLE-LICENCES.txt`.
@@ -25,6 +25,6 @@ Ijosin is based on [FreeShow](https://github.com/ChurchApps/FreeShow) by ChurchA
 
 ## Building
 
-The Windows installer is built by GitHub Actions (`.github/workflows/windows-build.yml`) on every push to `main` or by running the workflow by hand. The installer appears as a build artifact named `Ijosin-Windows`.
+The Windows installer is built by GitHub Actions (`.github/workflows/windows-build.yml`) on every push to `main` or by running the workflow by hand. The installer appears as a build artifact named `Ijosin-Deck-Windows`; a published release gets `Ijosin-Deck-Setup.exe` (and the same file as `Ijosin-Setup.exe` for old links).
 
 `tools/rebrand.py` applies all Ijosin changes to a clean FreeShow checkout, so a newer FreeShow release can be rebranded the same way. `tools/hymns_to_show.py` and `tools/templates_to_show.py` turn the plain-text hymn and template lists into shows. `tools/to_fsb.py` converts verse-per-line Bible text into the Bible file format the app uses.

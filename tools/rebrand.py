@@ -334,4 +334,47 @@ edit("src/frontend/utils/shortcuts.ts", '    Delete: () => (get(contextActive) ?
 edit("src/frontend/utils/shortcuts.ts", 'import { copy, cut, deleteAction, duplicate, paste, selectAll } from "../components/helpers/clipboard"\n',
      'import { copy, cut, deleteAction, duplicate, paste, selectAll } from "../components/helpers/clipboard"\nimport { closeSongIfAllSlidesSelected } from "../ijosin/features"\n')
 
+# 20. Donate bar: ask for gifts to Ijosin (Selar), not to FreeShow; shown now and then in any month
+_tb = "src/frontend/components/main/Tipbar.svelte"
+edit(_tb, 'donate: "FreeShow is free because of the generous gifts of our users. Would you consider donating to FreeShow? With your help we can continue to meet the tech needs of the Church."',
+     'donate: "Ijosin is free for every church. Gifts keep it free and pay for new features. Would you consider giving?"')
+edit(_tb, ' || new Date().getMonth() !== 11 || new Date().getFullYear() !== 2026', '')
+edit(_tb, 'sendMain(Main.URL, "https://churchapps.org/partner#give")', 'sendMain(Main.URL, "https://selar.com/showlove/justiceelliseyo")')
+edit(_tb, '<span style="font-weight: bold;color: white;">Donate</span>\n                    <Icon id="launch" white />', '<span style="font-weight: bold;color: #131313;">Give</span>\n                    <Icon id="launch" />')
+
+# 21. Rename the app to Ijosin Deck (Ijosin is now the family name). Keep the old data folder so songs and settings carry over.
+DECK = "Ijosin Deck"
+p = os.path.join(root, "package.json")
+pkg = json.load(open(p, encoding="utf-8"))
+pkg["productName"] = DECK
+pkg["description"] = "Ijosin Deck: free, offline worship presentation for churches. Based on FreeShow."
+json.dump(pkg, open(p, "w", encoding="utf-8"), indent=4, ensure_ascii=False)
+y = "config/building/electron-builder.yaml"
+edit(y, f"productName: {NAME}", f"productName: {DECK}")
+edit(y, "artifactName: Ijosin-Setup-${version}-${arch}.${ext}", "artifactName: Ijosin-Deck-Setup-${version}-${arch}.${ext}")
+edit(y, "shortcutName: Ijosin\n", f"shortcutName: {DECK}\n")
+open(os.path.join(root, "src/electron/ijosinPaths.ts"), "w", encoding="utf-8").write(
+    '// ----- Ijosin -----\n'
+    '// The app is called Ijosin Deck, but its settings stay in the "Ijosin" folder used before the rename,\n'
+    '// so churches keep their settings when they update. Imported first in index.ts.\n'
+    'import { app } from "electron"\nimport path from "path"\n\n'
+    'app.setPath("userData", path.join(app.getPath("appData"), "Ijosin"))\n')
+edit("src/electron/index.ts", '// This is the electron entry point\n\n', '// This is the electron entry point\n\nimport "./ijosinPaths"\n')
+for f in ("src/frontend/components/main/Top.svelte", "src/frontend/components/main/ProfileSelector.svelte", "src/frontend/components/main/Splash.svelte"):
+    edit(f, ">Ijosin</h1>", f">{DECK}</h1>")
+ab = "src/frontend/components/main/popups/About.svelte"
+edit(ab, f'alt="{NAME} logo"', f'alt="{DECK} logo"')
+edit(ab, f'font-size: 1.7em;">{NAME}</h1>', f'font-size: 1.7em;">{DECK}</h1>')
+edit(ab, "(choose Ijosin)", "(choose Ijosin Deck enquiry)")
+edit(ab, "Ijosin is also free software under the same licence.", "Ijosin Deck is also free software under the same licence.")
+edit("public/index.html", "<title>Ijosin</title>", f"<title>{DECK}</title>")
+edit("public/loading.html", "<title>Ijosin - Loading</title>", f"<title>{DECK} - Loading</title>")
+edit("public/lang/en.json", '"initialize": "Welcome to Ijosin",', f'"initialize": "Welcome to {DECK}",')
+edit("public/lang/en.json", '"ijosin_update": "New version of Ijosin",', f'"ijosin_update": "New version of {DECK}",')
+edit("src/frontend/components/main/Tipbar.svelte", 'donate: "Ijosin is free for every church.', f'donate: "{DECK} is free for every church.')
+w = "src/frontend/components/main/popups/IjosinWelcome.svelte"
+edit(w, "<p>Ijosin is ready,", f"<p>{DECK} is ready,")
+edit(w, "<p>Start using Ijosin</p>", f"<p>Start using {DECK}</p>")
+edit("src/frontend/components/main/popups/IjosinUpdate.svelte", "A new version of Ijosin{", f"A new version of {DECK}{{")
+
 print("Rebrand applied")

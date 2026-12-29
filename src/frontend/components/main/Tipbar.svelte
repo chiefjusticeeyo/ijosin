@@ -10,7 +10,7 @@
     const ONE_DAY = 1000 * 60 * 60 * 24
 
     const messages = {
-        donate: "Ijosin is free for every church. Gifts keep it free and pay for new features. Would you consider giving?"
+        donate: "Ijosin Deck is free for every church. Gifts keep it free and pay for new features. Would you consider giving?"
         // welcome: "Welcome to FreeShow! We're glad to have you here. Explore the features and let us know if you need any help getting started.",
         // update: "FreeShow has been updated to the latest version! Check out the new features and improvements we've made for a better experience."
     }
