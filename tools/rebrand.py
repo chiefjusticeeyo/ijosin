@@ -378,12 +378,12 @@ edit(w, "<p>Start using Ijosin</p>", f"<p>Start using {DECK}</p>")
 edit("src/frontend/components/main/popups/IjosinUpdate.svelte", "A new version of Ijosin{", f"A new version of {DECK}{{")
 
 # 22. Black and gold gradients, used sparingly: brand name, top bar, active markers, gold buttons
-GOLD_TEXT = "background: linear-gradient(135deg, #E9D3A0 0%, #C5A059 48%, #8C6D33 100%);-webkit-background-clip: text;background-clip: text;color: transparent;"
+GOLD_TEXT = "background: linear-gradient(135deg, #E9D3A0 0%, #C5A059 48%, #A98742 100%);-webkit-background-clip: text;background-clip: text;color: transparent;"
 with open(os.path.join(root, "public/global.css"), "a", encoding="utf-8") as fh:
     fh.write("""
 /* Ijosin Deck: black and gold gradients */
 .ij-gold-text {
-    background: linear-gradient(135deg, #e9d3a0 0%, #c5a059 48%, #8c6d33 100%);
+    background: linear-gradient(135deg, #e9d3a0 0%, #c5a059 48%, #a98742 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent !important;
@@ -436,7 +436,7 @@ edit(sp, """    p {
 edit("src/frontend/components/main/popups/About.svelte", f'<h1 style="color: var(--text);font-size: 1.7em;">{DECK}</h1>', f'<h1 style="font-size: 1.7em;" class="ij-gold-text">{DECK}</h1>')
 mb = "src/frontend/components/inputs/MaterialButton.svelte"
 edit(mb, "(gradient ? 'linear-gradient(160deg, #8C6D33 0%, #97773A 10%, #A98742 30%, #B9954D 50%, #C5A059 100%)' : 'var(--secondary)')",
-     "'linear-gradient(160deg, color-mix(in srgb, var(--secondary) 72%, black) 0%, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 78%, white) 100%)'")
+     "'linear-gradient(160deg, color-mix(in srgb, var(--secondary) 86%, black) 0%, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 78%, white) 100%)'")
 edit(mb, """    .highlight.active {
         background-color: var(--secondary);
 """, """    .highlight.active {

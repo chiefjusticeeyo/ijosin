@@ -173,7 +173,7 @@ body.ijosin-slow-pc *::after {
 
 /* Ijosin Deck: black and gold gradients */
 .ij-gold-text {
-    background: linear-gradient(135deg, #e9d3a0 0%, #c5a059 48%, #8c6d33 100%);
+    background: linear-gradient(135deg, #e9d3a0 0%, #c5a059 48%, #a98742 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent !important;

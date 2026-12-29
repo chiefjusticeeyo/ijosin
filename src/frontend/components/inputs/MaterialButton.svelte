@@ -99,7 +99,7 @@
     class:red
     {disabled}
     style="
-    background: {variant === 'contained' ? 'linear-gradient(160deg, color-mix(in srgb, var(--secondary) 72%, black) 0%, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 78%, white) 100%)' : variant === 'outlined' ? 'var(--primary-darkest)' : 'transparent'};
+    background: {variant === 'contained' ? 'linear-gradient(160deg, color-mix(in srgb, var(--secondary) 86%, black) 0%, var(--secondary) 55%, color-mix(in srgb, var(--secondary) 78%, white) 100%)' : variant === 'outlined' ? 'var(--primary-darkest)' : 'transparent'};
     color: {variant === 'contained' ? 'var(--secondary-text)' : white ? 'var(--text)' : 'var(--text)'};
     border-color: {white ? 'rgb(255 255 255 / 0.08)' : variant === 'outlined' ? 'var(--primary-lighter)' : 'transparent'};
     {$$props.style || ''}
