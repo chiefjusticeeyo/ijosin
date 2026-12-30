@@ -42,8 +42,8 @@
 <div class="main">
     <div class="text">
         <div>Created by Justice Ellis Eyo.</div>
-        <div>• Download, guides and updates: <Link url="https://justiceelliseyo.com/ijosin.html">justiceelliseyo.com/ijosin</Link></div>
-        <div>• Questions or problems: <Link url="https://justiceelliseyo.com/contact.html">contact form</Link> (choose Ijosin Deck enquiry)</div>
+        <div>• Download, guides and updates: <Link url="https://justiceelliseyo.com/ijosin-deck">justiceelliseyo.com/ijosin</Link></div>
+        <div>• Questions or problems: <Link url="https://justiceelliseyo.com/contact">contact form</Link> (choose Ijosin Deck enquiry)</div>
         <div style="margin-top: 8px;opacity: 0.8;">• Based on <Link url="https://freeshow.app/">FreeShow</Link> by ChurchApps, free software under the GNU GPL v3. Ijosin Deck is also free software under the same licence.</div>
         <div style="opacity: 0.8;">• Yoruba, Igbo and Hausa Bibles: Biblica® Open Contemporary Bibles, CC BY-SA 4.0, from eBible.org. English Bibles are public domain.</div>
     </div>

@@ -6,8 +6,8 @@ import json, os, re, shutil, sys
 root, brand, bibles = (os.path.abspath(p) for p in sys.argv[1:4])
 NAME = "Ijosin"
 CREDIT = "Created by Justice Ellis Eyo"
-SITE = "https://justiceelliseyo.com/ijosin.html"
-CONTACT = "https://justiceelliseyo.com/contact.html"
+SITE = "https://justiceelliseyo.com/ijosin-deck"
+CONTACT = "https://justiceelliseyo.com/contact"
 
 def edit(rel, old, new, count=1):
     p = os.path.join(root, rel)
