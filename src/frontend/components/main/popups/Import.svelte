@@ -224,6 +224,14 @@
 {:else}
     <HRule title="Songs of the Church (SOC)" />
     <p style="opacity: 0.7;margin-bottom: 8px;">Load SOC PowerPoint or PDF files you already have. Start each file name with its hymn number (for example "45 Amazing Grace.pdf"), then type 45 in search to call it up.</p>
+    <MaterialButton variant="outlined" style="justify-content: start;width: 100%;min-height: 50px;margin-bottom: 5px;" on:click={() => {
+            markSocImport(120)
+            sendMain(Main.IMPORT, { channel: "soc_folder", format: { name: "SOC folder", extensions: [] } })
+            activePopup.set(null)
+        }}>
+        <Icon id="folder" size={1.8} white />
+        <p>Choose your SOC folder <span style="opacity: 0.6;font-weight: normal;">(brings in every PDF and PowerPoint inside it)</span></p>
+    </MaterialButton>
     <div style="display: flex;gap: 5px;margin-bottom: 10px;">
         <MaterialButton
             variant="outlined"

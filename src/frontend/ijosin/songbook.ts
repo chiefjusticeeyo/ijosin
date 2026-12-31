@@ -13,8 +13,8 @@ const SOC_PATTERN = /^\s*(?:(soc|songs\s+of\s+the\s+church)(?=[\s._#-]|\d)[\s._#
 
 // files picked with the "SOC" buttons count as SOC even without "SOC" in the name, for 10 minutes
 let socImportUntil = 0
-export function markSocImport() {
-    socImportUntil = Date.now() + 10 * 60 * 1000
+export function markSocImport(minutes = 10) {
+    socImportUntil = Date.now() + minutes * 60 * 1000
 }
 
 export function getSongbookNumber(fileName: string): { number: string; title: string; isSOC: boolean } | null {

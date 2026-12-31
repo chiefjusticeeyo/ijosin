@@ -24,6 +24,11 @@
         sendMain(Main.IMPORT, { channel: "videopsalm", format: { name: "VideoPsalm", extensions: ["json", "vpc"], id: "videopsalm" } })
         activePopup.set(null)
     }
+    function importSocFolder() {
+        markSocImport(120)
+        sendMain(Main.IMPORT, { channel: "soc_folder", format: { name: "SOC folder", extensions: [] } })
+        activePopup.set(null)
+    }
     function importSocPdf() {
         markSocImport()
         sendMain(Main.IMPORT, { channel: "pdf", format: { name: "PDF", extensions: ["pdf"] } })
@@ -78,6 +83,10 @@
 
     <HRule title="2. Add your Songs of the Church (SOC) files" />
     <p class="small">Start each file name with its hymn number, like "45 Amazing Grace.pdf", then search 45 to find it.</p>
+    <MaterialButton variant="outlined" style="justify-content: start;width: 100%;min-height: 50px;margin-bottom: 5px;" on:click={importSocFolder}>
+        <Icon id="folder" size={1.8} white />
+        <p>Choose your SOC folder <span style="opacity: 0.6;font-weight: normal;">(brings in every PDF and PowerPoint inside it)</span></p>
+    </MaterialButton>
     <div class="row">
         <MaterialButton variant="outlined" style="flex: 1;" on:click={importSocPdf}>
             <img style="height: 40px;width: 48px;" src="./import-logos/pdf.webp" alt="PDF" draggable={false} />

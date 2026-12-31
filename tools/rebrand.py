@@ -448,4 +448,81 @@ edit(mb, """        border-left: 4px solid var(--secondary) !important;
         border-image: linear-gradient(180deg, color-mix(in srgb, var(--secondary) 70%, white), var(--secondary), color-mix(in srgb, var(--secondary) 65%, black)) 1 !important;
     }""")
 
+# 23. SOC: bring in a whole folder at once (every PDF and PowerPoint inside, folders within it too)
+edit("src/frontend/ijosin/songbook.ts", """export function markSocImport() {
+    socImportUntil = Date.now() + 10 * 60 * 1000
+}""", """export function markSocImport(minutes = 10) {
+    socImportUntil = Date.now() + minutes * 60 * 1000
+}""")
+rm = "src/electron/IPC/responsesMain.ts"
+edit(rm, """export async function startImport(data: { channel: string; format: { name: string; extensions: string[] } }) {
+""", """// Ijosin: every SOC PDF and PowerPoint in a folder, including folders inside it
+function findSocFiles(folder: string, depth = 0): string[] {
+    if (depth > 6) return []
+    let found: string[] = []
+    let entries: fs.Dirent[] = []
+    try {
+        entries = fs.readdirSync(folder, { withFileTypes: true })
+    } catch {
+        return []
+    }
+    for (const entry of entries) {
+        if (entry.name.startsWith(".") || entry.name.startsWith("~$")) continue
+        const full = path.join(folder, entry.name)
+        if (entry.isDirectory()) found = found.concat(findSocFiles(full, depth + 1))
+        else if (/\\.(pdf|pptx?|pptm)$/i.test(entry.name)) found.push(full)
+    }
+    return found
+}
+
+export async function startImport(data: { channel: string; format: { name: string; extensions: string[] } }) {
+    if (data.channel === "soc_folder") {
+        const folder = await selectFolderDialog()
+        if (!folder) return
+        const socFiles = findSocFiles(folder)
+        const pdfs = socFiles.filter((a) => /\\.pdf$/i.test(a))
+        const slides = socFiles.filter((a) => !/\\.pdf$/i.test(a))
+        if (!socFiles.length) {
+            sendToMain(ToMain.ALERT, "No PDF or PowerPoint files were found in that folder or the folders inside it.")
+            return
+        }
+        if (pdfs.length) await importShow("pdf", pdfs)
+        if (slides.length) await importShow("powerpoint", slides)
+        return
+    }
+
+""")
+edit(rm, "selectFiles, selectFilesDialog, selectFolder,", "selectFiles, selectFilesDialog, selectFolder, selectFolderDialog,")
+FOLDER_BTN = """<MaterialButton variant="outlined" style="justify-content: start;width: 100%;min-height: 50px;margin-bottom: 5px;" on:click={importSocFolder}>
+            <Icon id="folder" size={1.8} white />
+            <p>Choose your SOC folder <span style="opacity: 0.6;font-weight: normal;">(brings in every PDF and PowerPoint inside it)</span></p>
+        </MaterialButton>
+        """
+w = "src/frontend/components/main/popups/IjosinWelcome.svelte"
+edit(w, """    function importSocPdf() {""", """    function importSocFolder() {
+        markSocImport(120)
+        sendMain(Main.IMPORT, { channel: "soc_folder", format: { name: "SOC folder", extensions: [] } })
+        activePopup.set(null)
+    }
+    function importSocPdf() {""")
+edit(w, """    <p class="small">Start each file name with its hymn number, like "45 Amazing Grace.pdf", then search 45 to find it.</p>
+    <div class="row">""", """    <p class="small">Start each file name with its hymn number, like "45 Amazing Grace.pdf", then search 45 to find it.</p>
+    """ + FOLDER_BTN.replace("\n        ", "\n    ") + """<div class="row">""")
+imp = "src/frontend/components/main/popups/Import.svelte"
+edit(imp, """    <div style="display: flex;gap: 5px;margin-bottom: 10px;">
+        <MaterialButton
+            variant="outlined"
+            style="justify-content: start;flex: 1;min-height: 50px;font-weight: normal;"
+            on:click={() => {
+                markSocImport()""", """    """ + FOLDER_BTN.replace("{importSocFolder}", """{() => {
+                markSocImport(120)
+                sendMain(Main.IMPORT, { channel: "soc_folder", format: { name: "SOC folder", extensions: [] } })
+                activePopup.set(null)
+            }}""").replace("\n        ", "\n    ") + """<div style="display: flex;gap: 5px;margin-bottom: 10px;">
+        <MaterialButton
+            variant="outlined"
+            style="justify-content: start;flex: 1;min-height: 50px;font-weight: normal;"
+            on:click={() => {
+                markSocImport()""")
+
 print("Rebrand applied")

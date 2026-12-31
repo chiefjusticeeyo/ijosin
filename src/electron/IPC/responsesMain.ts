@@ -38,7 +38,7 @@ import { downloadFfmpeg, resolveFfmpegPath } from "../streaming/ffmpegManager"
 import { processAudioData, timecodeStart, timecodeStop, updateTimecodeValue } from "../timecode/timecode"
 import { apiReturnData, emitChatMessage, emitChatResponse, emitOSC, startWebSocketAndRest, stopApiListener } from "../utils/api"
 import { closeMain } from "../utils/close"
-import { addToMediaFolder, bundleMediaFiles, createFolder, getDataFolderPath, getDataFolderRoot, getFileInfo, getMediaCodec, getMediaSyncFolderPath, getMediaTracks, getPaths, getSimularPaths, loadFile, loadShowsAsync, locateMediaFile, openInSystem, readExifData, readFile, readFolder, readFolderContent, selectFiles, selectFilesDialog, selectFolder, setMediaSyncFolderPath, writeFile } from "../utils/files"
+import { addToMediaFolder, bundleMediaFiles, createFolder, getDataFolderPath, getDataFolderRoot, getFileInfo, getMediaCodec, getMediaSyncFolderPath, getMediaTracks, getPaths, getSimularPaths, loadFile, loadShowsAsync, locateMediaFile, openInSystem, readExifData, readFile, readFolder, readFolderContent, selectFiles, selectFilesDialog, selectFolder, selectFolderDialog, setMediaSyncFolderPath, writeFile } from "../utils/files"
 import { listGraphicsDevices } from "../utils/gpu"
 import { getMachineId } from "../utils/helpers"
 import { getHidDevices, hidAwaitInput, hidClose } from "../utils/hid"
@@ -309,7 +309,41 @@ export const mainResponses: MainResponses = {
 /// ///////
 
 // IMPORT
+// Ijosin: every SOC PDF and PowerPoint in a folder, including folders inside it
+function findSocFiles(folder: string, depth = 0): string[] {
+    if (depth > 6) return []
+    let found: string[] = []
+    let entries: fs.Dirent[] = []
+    try {
+        entries = fs.readdirSync(folder, { withFileTypes: true })
+    } catch {
+        return []
+    }
+    for (const entry of entries) {
+        if (entry.name.startsWith(".") || entry.name.startsWith("~$")) continue
+        const full = path.join(folder, entry.name)
+        if (entry.isDirectory()) found = found.concat(findSocFiles(full, depth + 1))
+        else if (/\.(pdf|pptx?|pptm)$/i.test(entry.name)) found.push(full)
+    }
+    return found
+}
+
 export async function startImport(data: { channel: string; format: { name: string; extensions: string[] } }) {
+    if (data.channel === "soc_folder") {
+        const folder = await selectFolderDialog()
+        if (!folder) return
+        const socFiles = findSocFiles(folder)
+        const pdfs = socFiles.filter((a) => /\.pdf$/i.test(a))
+        const slides = socFiles.filter((a) => !/\.pdf$/i.test(a))
+        if (!socFiles.length) {
+            sendToMain(ToMain.ALERT, "No PDF or PowerPoint files were found in that folder or the folders inside it.")
+            return
+        }
+        if (pdfs.length) await importShow("pdf", pdfs)
+        if (slides.length) await importShow("powerpoint", slides)
+        return
+    }
+
     const files: string[] = await selectFilesDialog("", data.format)
 
     const needsFileAndNoFileSelected = data.format.extensions && !files.length
