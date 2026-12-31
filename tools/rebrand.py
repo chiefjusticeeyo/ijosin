@@ -625,4 +625,79 @@ edit(imp, """on:click={() => {
 
 # 24b. SOC titles: drop a trailing "-fsoc" (and "-fsoc-1(1)") that some SOC file packs add
 edit("src/frontend/ijosin/songbook.ts", 'const title = (match[3] || "").replace(/[_]+/g, " ").trim()', 'const title = (match[3] || "").replace(/[_]+/g, " ").replace(/[\\s-]*f?soc(?:[\\s-]*\\d+)?(?:\\s*\\(\\d+\\))?\\s*$/i, "").trim()')
+# 25. Read SOC .ppt files directly (no PowerPoint or LibreOffice needed): sheet-music pictures in slide order,
+#     with the hymn title and number from the slide text; anything it can't read goes to the PDF route of step 24
+import shutil
+here = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(root, "src/electron/ijosin"), exist_ok=True)
+shutil.copy(os.path.join(here, "files", "socPpt.ts"), os.path.join(root, "src/electron/ijosin/socPpt.ts"))
+shutil.copy(os.path.join(here, "files", "socPptShow.ts"), os.path.join(root, "src/frontend/ijosin/socPptShow.ts"))
+rm = "src/electron/IPC/responsesMain.ts"
+edit(rm, """        if (slides.length) await presentationsToPdf(slides, (pdfs) => importShow("pdf", pdfs))
+        return
+    }
+    if (data.channel === "soc_powerpoint") {
+        const pptFiles: string[] = await selectFilesDialog("", data.format)
+        if (pptFiles.length) await presentationsToPdf(pptFiles, (pdfs) => importShow("pdf", pdfs))
+        return
+    }
+""", """        if (slides.length) await importSocPresentations(slides)
+        return
+    }
+    if (data.channel === "soc_powerpoint") {
+        const pptFiles: string[] = await selectFilesDialog("", data.format)
+        if (pptFiles.length) await importSocPresentations(pptFiles)
+        return
+    }
+""")
+edit(rm, """// Ijosin: every SOC PDF and PowerPoint in a folder, including folders inside it
+""", """// Ijosin: SOC PowerPoint files. Old .ppt files are read directly; the rest go through PDF (PowerPoint or LibreOffice)
+async function importSocPresentations(files: string[]) {
+    const others: string[] = []
+    let batch: { name: string; content: string }[] = []
+    let read = 0
+    const pptFiles = files.filter((f) => /\\.ppt$/i.test(f))
+    if (pptFiles.length > 20) sendToMain(ToMain.ALERT, `Bringing in ${pptFiles.length} SOC hymns. Each one appears under Songs of the Church when it's ready.`)
+    for (const file of files) {
+        if (!/\\.ppt$/i.test(file)) {
+            others.push(file)
+            continue
+        }
+        let hymn: SocPptHymn | null = null
+        try {
+            hymn = readSocPpt(file)
+        } catch (err) {
+            hymn = null
+        }
+        if (!hymn) {
+            others.push(file)
+            continue
+        }
+        batch.push({ name: hymn.name, content: JSON.stringify(hymn) })
+        read++
+        if (batch.length >= 25) {
+            sendToMain(ToMain.IMPORT2, { channel: "soc_ppt", data: batch })
+            batch = []
+            await new Promise((r) => setTimeout(r, 300))
+            if (pptFiles.length > 50) sendToMain(ToMain.TOAST, `SOC hymns ready: ${read} of ${pptFiles.length}`)
+        }
+    }
+    if (batch.length) sendToMain(ToMain.IMPORT2, { channel: "soc_ppt", data: batch })
+    if (others.length) await presentationsToPdf(others, (pdfs) => importShow("pdf", pdfs))
+}
+
+// Ijosin: every SOC PDF and PowerPoint in a folder, including folders inside it
+""")
+edit(rm, 'import { presentationsToPdf, pptToPdf } from "../output/ppt/pptToPdf"', 'import { presentationsToPdf, pptToPdf } from "../output/ppt/pptToPdf"\nimport { readSocPpt, type SocPptHymn } from "../ijosin/socPpt"')
+fr = "src/frontend/IPC/responsesMain.ts"
+edit(fr, 'import { convertPowerpoint } from "../converters/powerpoint/powerpointImporter"', 'import { convertPowerpoint } from "../converters/powerpoint/powerpointImporter"\nimport { convertSocPpt } from "../ijosin/socPptShow"')
+edit(fr, "            powerpoint: () => convertPowerpoint(data),", "            powerpoint: () => convertPowerpoint(data),\n            soc_ppt: () => convertSocPpt(data as { name?: string; content: string }[]),")
+# hymn numbers like "595b"
+sb = "src/frontend/ijosin/songbook.ts"
+edit(sb, "0*(\\d{1,4})(?!\\d)", "0*(\\d{1,4}(?:[a-d](?![a-z]))?)(?!\\d)")
+edit(sb, """    const number = String(Number(match[2]))
+    if (!number || number === "0" || Number(number) > 1500) return null""", """    const digits = match[2].replace(/[a-d]$/i, "")
+    const number = String(Number(digits)) + match[2].slice(digits.length).toLowerCase()
+    if (!Number(digits) || Number(digits) > 1500) return null""")
+
 print("Rebrand applied")

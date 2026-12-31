@@ -30,6 +30,7 @@ import { _store, appDataPath, config, createStores, getStore, getStoreValue, set
 import { captureSlide, doesMediaExist, getThumbnail, getThumbnailFolderPath, pdfToImage, saveImage } from "../data/thumbnails"
 import { OutputHelper } from "../output/OutputHelper"
 import { presentationsToPdf, pptToPdf } from "../output/ppt/pptToPdf"
+import { readSocPpt, type SocPptHymn } from "../ijosin/socPpt"
 import { getPresentationApplications, presentationControl, startSlideshow } from "../output/ppt/presentation"
 import { setWebsiteCapture } from "../output/websiteCapture"
 import { closeServers, startServers, updateServerData } from "../servers"
@@ -309,6 +310,41 @@ export const mainResponses: MainResponses = {
 /// ///////
 
 // IMPORT
+// Ijosin: SOC PowerPoint files. Old .ppt files are read directly; the rest go through PDF (PowerPoint or LibreOffice)
+async function importSocPresentations(files: string[]) {
+    const others: string[] = []
+    let batch: { name: string; content: string }[] = []
+    let read = 0
+    const pptFiles = files.filter((f) => /\.ppt$/i.test(f))
+    if (pptFiles.length > 20) sendToMain(ToMain.ALERT, `Bringing in ${pptFiles.length} SOC hymns. Each one appears under Songs of the Church when it's ready.`)
+    for (const file of files) {
+        if (!/\.ppt$/i.test(file)) {
+            others.push(file)
+            continue
+        }
+        let hymn: SocPptHymn | null = null
+        try {
+            hymn = readSocPpt(file)
+        } catch (err) {
+            hymn = null
+        }
+        if (!hymn) {
+            others.push(file)
+            continue
+        }
+        batch.push({ name: hymn.name, content: JSON.stringify(hymn) })
+        read++
+        if (batch.length >= 25) {
+            sendToMain(ToMain.IMPORT2, { channel: "soc_ppt", data: batch })
+            batch = []
+            await new Promise((r) => setTimeout(r, 300))
+            if (pptFiles.length > 50) sendToMain(ToMain.TOAST, `SOC hymns ready: ${read} of ${pptFiles.length}`)
+        }
+    }
+    if (batch.length) sendToMain(ToMain.IMPORT2, { channel: "soc_ppt", data: batch })
+    if (others.length) await presentationsToPdf(others, (pdfs) => importShow("pdf", pdfs))
+}
+
 // Ijosin: every SOC PDF and PowerPoint in a folder, including folders inside it
 function findSocFiles(folder: string, depth = 0): string[] {
     if (depth > 6) return []
@@ -340,12 +376,12 @@ export async function startImport(data: { channel: string; format: { name: strin
             return
         }
         if (pdfs.length) await importShow("pdf", pdfs)
-        if (slides.length) await presentationsToPdf(slides, (pdfs) => importShow("pdf", pdfs))
+        if (slides.length) await importSocPresentations(slides)
         return
     }
     if (data.channel === "soc_powerpoint") {
         const pptFiles: string[] = await selectFilesDialog("", data.format)
-        if (pptFiles.length) await presentationsToPdf(pptFiles, (pdfs) => importShow("pdf", pdfs))
+        if (pptFiles.length) await importSocPresentations(pptFiles)
         return
     }
 

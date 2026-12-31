@@ -9,7 +9,7 @@ import { createCategory } from "../converters/importHelpers"
 export const SOC_DOWNLOAD_PAGE = "https://sheetmusicinternational.com/church_music"
 
 // pattern: optional "SOC" or "Songs of the Church", optional "#", "No." or "No", then the number at the start of the name
-const SOC_PATTERN = /^\s*(?:(soc|songs\s+of\s+the\s+church)(?=[\s._#-]|\d)[\s._#-]*)?(?:no\.?\s*|#\s*)?0*(\d{1,4})(?!\d)[\s._)-]*(.*)$/i
+const SOC_PATTERN = /^\s*(?:(soc|songs\s+of\s+the\s+church)(?=[\s._#-]|\d)[\s._#-]*)?(?:no\.?\s*|#\s*)?0*(\d{1,4}(?:[a-d](?![a-z]))?)(?!\d)[\s._)-]*(.*)$/i
 
 // files picked with the "SOC" buttons count as SOC even without "SOC" in the name, for 10 minutes
 let socImportUntil = 0
@@ -21,8 +21,9 @@ export function getSongbookNumber(fileName: string): { number: string; title: st
     const name = (fileName || "").replace(/\.(pptx?|pptm|pdf)$/i, "")
     const match = name.match(SOC_PATTERN)
     if (!match) return null
-    const number = String(Number(match[2]))
-    if (!number || number === "0" || Number(number) > 1500) return null
+    const digits = match[2].replace(/[a-d]$/i, "")
+    const number = String(Number(digits)) + match[2].slice(digits.length).toLowerCase()
+    if (!Number(digits) || Number(digits) > 1500) return null
     const title = (match[3] || "").replace(/[_]+/g, " ").replace(/[\s-]*f?soc(?:[\s-]*\d+)?(?:\s*\(\d+\))?\s*$/i, "").trim()
     return { number, title, isSOC: !!match[1] }
 }
