@@ -86,3 +86,66 @@ async function convertWithPowerPoint(inputPath: string, outputPath: string): Pro
     }
     return fs.existsSync(outputPath)
 }
+
+// ----- Ijosin: many SOC presentations at once -----
+type PdfJob = { src: string; dst: string }
+
+async function libreOfficeBatch(jobs: PdfJob[], outputFolder: string): Promise<boolean> {
+    try {
+        await execFileAsync(getSofficePath(), ["--headless", "--convert-to", "pdf", "--outdir", outputFolder, ...jobs.map((j) => j.src)], { timeout: 15 * 60 * 1000 })
+    } catch (err) {
+        if ((err as NodeJS.ErrnoException)?.code === "ENOENT") return false
+    }
+    return jobs.some((j) => fs.existsSync(j.dst))
+}
+
+async function powerPointBatch(jobs: PdfJob[], outputFolder: string): Promise<boolean> {
+    if (!isWindows || !jobs.length) return false
+    const listPath = path.join(outputFolder, "ijosin-soc-list.json")
+    fs.writeFileSync(listPath, JSON.stringify(jobs), "utf8")
+    const script = `$list = Get-Content -Raw -Encoding UTF8 $env:PPT_LIST | ConvertFrom-Json; $ppt = New-Object -ComObject PowerPoint.Application; try { $ppt.DisplayAlerts = 1; foreach ($j in @($list)) { try { $doc = $ppt.Presentations.Open([IO.Path]::GetFullPath($j.src), -1, 0, 0); $doc.SaveAs([IO.Path]::GetFullPath($j.dst), 32); $doc.Close() } catch {} } } finally { $ppt.Quit(); [Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) | Out-Null }`
+    try {
+        await execFileAsync("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script], { timeout: 30 * 60 * 1000, env: { ...process.env, PPT_LIST: listPath } })
+    } catch (err) {
+        // PowerPoint not available or failed
+    }
+    try {
+        fs.unlinkSync(listPath)
+    } catch {
+        // ignore
+    }
+    return jobs.some((j) => fs.existsSync(j.dst))
+}
+
+export async function presentationsToPdf(files: string[], onBatch: (pdfs: string[]) => Promise<void> | void): Promise<number> {
+    if (!files.length) return 0
+    const outputFolder = getDataFolderPath("imports", "SOC")
+    const jobs: PdfJob[] = files.map((f) => ({ src: f, dst: path.join(outputFolder, path.basename(f, path.extname(f)) + ".pdf") }))
+    sendToMain(ToMain.ALERT, `Preparing ${files.length} SOC hymn${files.length === 1 ? "" : "s"}. A big folder can take a while, so please keep Ijosin Deck open. Each hymn appears under Songs of the Church when it's ready.`)
+
+    let noLibreOffice = false
+    let ready = 0
+    let done = 0
+    for (let i = 0; i < jobs.length; i += 20) {
+        const chunk = jobs.slice(i, i + 20)
+        let todo = chunk.filter((j) => !fs.existsSync(j.dst))
+        if (todo.length && !noLibreOffice) {
+            const ok = await libreOfficeBatch(todo, outputFolder)
+            if (!ok && !todo.some((j) => fs.existsSync(j.dst))) noLibreOffice = true
+        }
+        todo = chunk.filter((j) => !fs.existsSync(j.dst))
+        if (todo.length) await powerPointBatch(todo, outputFolder)
+
+        const pdfs = chunk.filter((j) => fs.existsSync(j.dst)).map((j) => j.dst)
+        done += chunk.length
+        ready += pdfs.length
+        if (pdfs.length) await onBatch(pdfs)
+        if (i === 0 && !pdfs.length) {
+            sendToMain(ToMain.ALERT, "Ijosin Deck couldn't open these PowerPoint files. To bring them in, this computer needs Microsoft PowerPoint or the free LibreOffice. If one of them is installed, please open a file in it once, close it, and try again.")
+            return 0
+        }
+        if (jobs.length > 20) sendToMain(ToMain.TOAST, `SOC hymns ready: ${done} of ${jobs.length}`)
+    }
+    if (ready < jobs.length) sendToMain(ToMain.TOAST, `${ready} of ${jobs.length} SOC files came in. ${jobs.length - ready} couldn't be opened.`)
+    return ready
+}

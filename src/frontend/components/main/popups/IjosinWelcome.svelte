@@ -35,8 +35,8 @@
         activePopup.set(null)
     }
     function importSocPowerPoint() {
-        markSocImport()
-        sendMain(Main.IMPORT, { channel: "powerpoint", format: { name: "PowerPoint", extensions: ["ppt", "pptx", "pptm"] } })
+        markSocImport(120)
+        sendMain(Main.IMPORT, { channel: "soc_powerpoint", format: { name: "PowerPoint", extensions: ["ppt", "pptx", "pptm"] } })
         activePopup.set(null)
     }
     function openHymnPack() {

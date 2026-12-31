@@ -23,7 +23,7 @@ export function getSongbookNumber(fileName: string): { number: string; title: st
     if (!match) return null
     const number = String(Number(match[2]))
     if (!number || number === "0" || Number(number) > 1500) return null
-    const title = (match[3] || "").replace(/[_]+/g, " ").trim()
+    const title = (match[3] || "").replace(/[_]+/g, " ").replace(/[\s-]*f?soc(?:[\s-]*\d+)?(?:\s*\(\d+\))?\s*$/i, "").trim()
     return { number, title, isSOC: !!match[1] }
 }
 

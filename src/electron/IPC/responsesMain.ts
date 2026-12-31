@@ -29,7 +29,7 @@ import { save } from "../data/save"
 import { _store, appDataPath, config, createStores, getStore, getStoreValue, setStoreValue } from "../data/store"
 import { captureSlide, doesMediaExist, getThumbnail, getThumbnailFolderPath, pdfToImage, saveImage } from "../data/thumbnails"
 import { OutputHelper } from "../output/OutputHelper"
-import { pptToPdf } from "../output/ppt/pptToPdf"
+import { presentationsToPdf, pptToPdf } from "../output/ppt/pptToPdf"
 import { getPresentationApplications, presentationControl, startSlideshow } from "../output/ppt/presentation"
 import { setWebsiteCapture } from "../output/websiteCapture"
 import { closeServers, startServers, updateServerData } from "../servers"
@@ -340,7 +340,12 @@ export async function startImport(data: { channel: string; format: { name: strin
             return
         }
         if (pdfs.length) await importShow("pdf", pdfs)
-        if (slides.length) await importShow("powerpoint", slides)
+        if (slides.length) await presentationsToPdf(slides, (pdfs) => importShow("pdf", pdfs))
+        return
+    }
+    if (data.channel === "soc_powerpoint") {
+        const pptFiles: string[] = await selectFilesDialog("", data.format)
+        if (pptFiles.length) await presentationsToPdf(pptFiles, (pdfs) => importShow("pdf", pdfs))
         return
     }
 

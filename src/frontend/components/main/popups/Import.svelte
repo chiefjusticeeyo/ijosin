@@ -246,8 +246,9 @@
             <p>SOC PDF files</p>
         </MaterialButton>
         <MaterialButton variant="outlined" style="justify-content: start;flex: 1;min-height: 50px;font-weight: normal;" on:click={() => {
-                markSocImport()
-                pptText()
+                markSocImport(120)
+                sendMain(Main.IMPORT, { channel: "soc_powerpoint", format: { name: "PowerPoint", extensions: ["ppt", "pptx", "pptm"] } })
+                activePopup.set(null)
             }}>
             <img style="height: 50px;width: 60px;" src="./import-logos/powerpoint.webp" alt="PowerPoint-logo" draggable={false} />
             <p>SOC PowerPoint files</p>
