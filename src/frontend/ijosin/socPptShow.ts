@@ -1,12 +1,13 @@
 // ----- Ijosin -----
 // Turns SOC PowerPoint hymns read in the main process (see electron/ijosin/socPpt.ts) into shows:
-// each slide shows its sheet-music picture, with the hymn title and number placed where PowerPoint had them.
+// each slide shows its sheet-music picture (as a picture in the slide, not a background), with the hymn title and number placed where PowerPoint had them.
 
 import { uid } from "uid"
 import type { Item, Slide, SlideData } from "../../types/Show"
 import { ShowObj } from "../classes/Show"
 import { checkName } from "../components/helpers/show"
 import { createCategory, setTempShows } from "../converters/importHelpers"
+import { hymnPictureItem } from "./hymnMedia"
 import { applySongbookNumber } from "./songbook"
 
 type Box = { top: number; left: number; right: number; bottom: number }
@@ -51,10 +52,10 @@ export function convertSocPpt(data: { name?: string; content: string }[]) {
                     lines: t.text.split("\n").map((line) => ({ align: isRight ? "text-align: right;" : "text-align: left;", text: [{ value: line, style: `font-size: ${Math.max(20, Math.round(h * 0.7))}px;font-family: Times New Roman;font-weight: bold;color: #000000;line-height: 1.1;` }] }))
                 } as Item
             })
+            // the picture sits in the slide (not the background), so it clears when something else is shown
+            items.unshift(hymnPictureItem(s.image) as Item)
             slides[slideId] = { group: i === 0 ? "." : null, color: i === 0 ? "" : null, settings: {}, notes: "", items }
-            const backgroundId = uid()
-            show.media[backgroundId] = { path: s.image, name: `${hymn.name} ${i + 1}` }
-            const layoutData = { background: backgroundId, mediaTransition: { type: "none", duration: 0, easing: "linear" } as const }
+            const layoutData = {}
             if (i === 0) {
                 slides[slideId].children = []
                 layoutSlides.push({ id: slideId, ...layoutData, children: {} })

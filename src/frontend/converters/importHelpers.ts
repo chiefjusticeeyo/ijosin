@@ -1,4 +1,5 @@
 import { get } from "svelte/store"
+import { moveHymnBackgroundsIntoSlides } from "../ijosin/hymnMedia"
 import { uid } from "uid"
 import type { Show, Slide } from "../../types/Show"
 import type { StageLayout } from "../../types/Stage"
@@ -264,6 +265,7 @@ export function fixShowIssues(show: Show) {
     if (!show.timestamps) show.timestamps = { created: 0, modified: 0, used: 0 }
     if (!show.meta) show.meta = {}
     if (!show.media) show.media = {}
+    moveHymnBackgroundsIntoSlides(show)
 
     // remove unused children slides
     const allUsedSlides: string[] = Object.keys(show.slides).reduce((ids: string[], slideId: string) => {

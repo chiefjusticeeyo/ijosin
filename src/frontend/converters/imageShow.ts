@@ -1,4 +1,5 @@
 import { applySongbookNumber } from "../ijosin/songbook"
+import { hymnPictureItem } from "../ijosin/hymnMedia"
 import { uid } from "uid"
 import type { Slide, SlideData } from "../../types/Show"
 import { ShowObj } from "../classes/Show"
@@ -29,13 +30,10 @@ export function createImageShow({ images, name }: { images: string[]; name: stri
             color: i === 0 ? "" : null,
             settings: {},
             notes: "",
-            items: []
+            items: [hymnPictureItem(path) as any]
         }
 
-        const backgroundId = uid()
-        backgrounds.push([backgroundId, path])
-
-        const layoutData = { background: backgroundId, mediaTransition: { type: "none", duration: 0, easing: "linear" } as const }
+        const layoutData = {}
 
         if (i === 0) {
             slides[slideId].children = []

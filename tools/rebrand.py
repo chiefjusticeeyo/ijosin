@@ -700,4 +700,33 @@ edit(sb, """    const number = String(Number(match[2]))
     const number = String(Number(digits)) + match[2].slice(digits.length).toLowerCase()
     if (!Number(digits) || Number(digits) > 1500) return null""")
 
+# 26. Hymn pictures sit inside each slide instead of in the slide background, so a Bible verse or anything else
+#     shown after a hymn replaces it on the screen (a background stays up when the next thing has none);
+#     hymns brought in before this are fixed as they open
+shutil.copy(os.path.join(here, "files", "hymnMedia.ts"), os.path.join(root, "src/frontend/ijosin/hymnMedia.ts"))
+ims = "src/frontend/converters/imageShow.ts"
+edit(ims, 'import { applySongbookNumber } from "../ijosin/songbook"', 'import { applySongbookNumber } from "../ijosin/songbook"\nimport { hymnPictureItem } from "../ijosin/hymnMedia"')
+edit(ims, """            notes: "",
+            items: []
+        }
+
+        const backgroundId = uid()
+        backgrounds.push([backgroundId, path])
+
+        const layoutData = { background: backgroundId, mediaTransition: { type: "none", duration: 0, easing: "linear" } as const }
+""", """            notes: "",
+            items: [hymnPictureItem(path) as any]
+        }
+
+        const layoutData = {}
+""")
+ih = "src/frontend/converters/importHelpers.ts"
+edit(ih, """    if (!show.media) show.media = {}
+
+    // remove unused children slides""", """    if (!show.media) show.media = {}
+    moveHymnBackgroundsIntoSlides(show)
+
+    // remove unused children slides""")
+edit(ih, 'import { get } from "svelte/store"', 'import { get } from "svelte/store"\nimport { moveHymnBackgroundsIntoSlides } from "../ijosin/hymnMedia"')
+
 print("Rebrand applied")
